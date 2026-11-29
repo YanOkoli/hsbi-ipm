@@ -1,0 +1,143 @@
+Produktzyklus:
+
+Gründung​
+
+Hohe Vorabkosten (Entwicklung, Werbung) und noch keine Gewinne. Ziel ist die schnelle Marktakzeptanz. Die Phase endet, sobald der Break-Even-Punkt erreicht ist.​
+
+Wachstum​
+
+Gekennzeichnet durch starkes Wachstum und die ersten Gewinne, trotz weiterhin hoher Ausgaben für Personal und Vertrieb. Neue Wettbewerber drängen in den Markt, weshalb die Preispolitik an Bedeutung gewinnt.​
+
+Reife​
+
+Die profitabelste Phase mit enger Kundenbindung. Der Wettbewerbsdruck ist hoch, kann aber durch Kostenvorteile (Economies of Scale) aus der frühen Marktführerschaft gut abgefedert werden. Laufende Modifikationen halten das Produkt attraktiv.​
+
+Sättigung​
+
+Das Marktwachstum stagniert (Sättigung), Umsätze und Gewinne brechen ein. Sobald keine positiven Deckungsbeiträge mehr erzielt werden, beginnt die Degeneration (Marktschrumpfung). Ein Relaunch oder starke Modifikationen sind die einzigen Alternativen zur Produktaufgabe.
+
+
+Unternehmstyp​
+
+KMU (Kleine & mittlere Unternehmen):
+
+Auszeichnung: Wenig Ressourcen, flache Hierarchien, extrem kundenorientiert.
+
+Variantenmanagement: Ad-hoc-Anpassung. Jeder Kundenwunsch wird pragmatisch erfüllt – oft ohne teure IT, was schnell zu unkontrolliertem Varianten-Wildwuchs führt.
+
+Mittelstand:
+
+Auszeichnung: Eigentümergeführt, langfristig denkend, oft spezialisierte B2B-Weltmarktführer („Hidden Champions“).
+
+Variantenmanagement: Baukastensysteme. Standardisierte Module werden flexibel kombiniert, um individuelle Kundenlösungen wirtschaftlich abzubilden – oft belastet durch viele Alt-Varianten im Service.
+
+Konzern:
+
+Auszeichnung: Große, komplexe Strukturen, hohe Kapitalkraft, globale Massenmärkte.
+
+Variantenmanagement: Plattform- & Gleichteilestrategie. Strikte IT-Regelwerke und Konfiguratoren sichern maximale Skaleneffekte trotz globaler Länder- und Gesetzesvarianten.
+
+Startup:
+
+Auszeichnung: Jung, agil, hohes Wachstumspotenzial, aber hohe Marktunsicherheit und knappes Kapital.
+
+Variantenmanagement: Radikale Vermeidung (MVP). Fokus auf eine Standardvariante und schnelle zeitliche Iterationen statt vieler gleichzeitiger Produktvarianten.
+
+
+Auftragsabwicklungsstrategie
+
+Assemble-to-order (ATO)​
+
+Bei ATO befindet sich der OPP auf der Ebene der Endmontage. Standardisierte Komponenten und Baugruppen werden im vorgelagerten Bereich prognosebasiert (forecast-driven) beschafft und gefertigt. Erst nach Eingang eines konkreten Kundenauftrags erfolgt die Endmontage zum individuellen Endprodukt (customer-order-driven). Dadurch kann eine kürzere Lieferzeit bei gleichzeitig begrenzter Variantenvielfalt realisiert werden (vgl. Olhager, 2003, S. 320; 328).​
+
+Make-to-order (MTO)​
+
+Bei MTO verschiebt sich der OPP im Vergleich zu ATO in Richtung Beschaffung und Fertigung. Die Fertigung erfolgt auftragsbezogen und ermöglicht dadurch einen höheren Grad an Kundenindividualisierung. Gleichzeitig erhöht sich im Vergleich zu ATO die Lieferzeit, da die Fertigungsprozesse erst nach Eingang des Kundenauftrags angestoßen werden (vgl. Olhager, 2003, S. 319f.).​
+
+Engineer-to-order (ETO)​
+
+Bei ETO verschiebt sich der OPP im Vergleich zu MTO bis in die Entwicklungs- und Konstruktionsphase. Bereits Entwicklungs- und Konstruktionsaktivitäten werden dabei durch den konkreten Kundenauftrag ausgelöst. Dadurch ermöglicht ETO den höchsten Grad an Kundenindividualisierung, ist jedoch im Vergleich zu MTO mit einem höheren Entwicklungs- und Konstruktionsaufwand und längeren Lieferzeiten verbunden (vgl. Olhager, 2003, S. 320; 328).​
+
+Configure-to-Order (CTO) ​
+
+beschreibt einen Ansatz zur kundenindividuellen Produktrealisierung auf Basis standardisierter und wiederverwendbarer Module. Nach Seiler et al. sind bei CTO „the modules [...] just designed, whereas with ATO-processes they are already built“ (Seiler et al., 2019, S. 2973). Die Realisierung kundenindividueller Produkte erfolgt dabei auf Basis eines definierten Baukastens standardisierter Module und Komponenten (vgl. Seiler et al., 2019, S. 2973). Das übergeordnete Ziel von CTO ist es, die wirtschaftlichen Vorteile standardisierter Produktstrukturen mit einer hohen Kundenorientierung zu verbinden. (Seiler et al., 2019, S. 2972) ​
+
+
+Magisches Dreieck
+
+Dimension 1: Zeit
+Die Dimension Zeit steht im Projektmanagement für die Projektlaufzeit, für Deadlines, den Start des Projekts sowie das Ende. Alle terminlichen Daten, die dem Projekt einen Rahmen geben, werden dabei inkludiert. Die Projektleitung hält fest, wie viel Zeit notwendig ist, bis die Aufgaben im Projekt abgeschlossen sind. In der Regel erfolgt diese Planung in einem Zeitplan. Dafür evaluiert der:die Projektmanager:in zeitlich begrenzte Aufgaben, die in einer bestimmten Reihenfolge (meist nacheinander) abgearbeitet werden und direkt miteinander verknüpft sind. So lässt sich der Gesamtaufwand einschätzen.
+
+Der Zeitplan kann dabei entweder starr sein und sich an festen Deadlines sowie Meilensteinen orientieren oder flexibel gestaltet werden. Die Dimension Zeit lässt sich immer reduzieren, indem die Leistung reduziert wird oder die Kosten erhöht werden. Wachsen die Leistungen oder sollen die Kosten verringert werden, benötigt ein Projekt automatisch mehr Zeit. Sollten nur Abstriche bei der Zeit gemacht werden und die anderen zwei Variablen des Magischen Dreiecks nicht angepasst werden, leidet immer die gesamte Qualität eines Projekts.
+
+Dimension 2: Kosten
+Mit der Dimension Kosten wird das Budget beschrieben, welches vor dem Projektstart festgelegt wird. Dabei ist das Ziel, das Budget nicht zu überschreiten. Die Kosten setzen sich aus unterschiedlichen Einzelposten zusammen, dazu gehören beispielsweise Ausgaben für Gehälter, Räumlichkeiten oder die Ausrüstung. Alle Ressourcen kosten Geld, aus denen sich dann ein Gesamtbudget ergibt.
+
+Kosten werden entweder flexibel vereinbart oder können variabel angepasst werden. Sollte ein Teilbereich eines Projekts länger dauern als erwartet, steigen in der Regel die Kosten, da die Ressourcen (z.B. der Dauer des Einsatzes von Mitarbeitenden) erhöht werden müssen.
+
+Damit die Projektkosten planbar sind, muss im Vorfeld eine Basis geschaffen werden, durch die sich ein Budget einschätzen lässt. Dazu wertet man (wenn vorhanden) bereits abgeschlossene, ähnliche Projekte aus, legt die Kosten für Ressourcen einheitlich fest und definiert Von-bis-Werte, um gegebenenfalls auf Veränderungen reagieren zu können. Dabei kann die Projektleitung mit den durchschnittlichen Preisen, Zeitaufwänden und dem durchschnittlichen Personalaufwand von Zulieferern, aber auch im eigenen Unternehmen rechnen. Werden mehr Mitarbeitende in ein Projekt aufgenommen oder verlängert sich das Projekt, wirkt sich das in der Regel auf die Kosten aus. Werden die Kosten reduziert, erhöht dieser Schritt die Projektdauer. Werden die Leistungen reduziert, können damit sowohl Kosten als auch Zeit gespart werden. Passt man die anderen Variablen dagegen nicht an, leidet die Gesamtqualität.
+
+Dimension 3: Leistung
+Die Leistungsumfang des Projekts wird durch die Stakeholder festgelegt. Diese bestimmen über inhaltliche Ziele, aus denen sich dann konkrete Aufgaben ableiten lassen, die notwendig sind, damit das Projekt erfolgreich wird. Der Projektumfang ist einer der wichtigsten Faktoren innerhalb eines Projekts und sollte immer wieder angepasst werden, da er direkte Auswirkung auf Zeit und Kosten hat. Sollte sich eine Tätigkeit von ursprünglich vier auf acht Wochen verlängern, da beispielsweise Fehler auftreten oder Änderungen durch einen Stakeholder verlangt werden, steigen in der Regel Kosten und Zeit des Projekts.
+
+Die Projektleitung muss dabei die verschiedenen Wünsche der Stakeholder managen, besonders dann, wenn es viele unterschiedliche Stakeholder gibt. Jede neue Aufgabe benötigt zusätzliche Zeit, wodurch sich auch der Umfang verändert. In Projekten kommt es immer wieder vor, dass z.B. Produkte mittendrin angepasst oder zusätzliche Produkte hinzugefügt werden. Je mehr Umfang hinzukommt, desto mehr Zeit wird benötigt und desto höher sind die Kosten. Sollen die Deadlines trotz eines gestiegenen Umfangs noch eingehalten werden, müssen die Kosten erhöht werden, da es beispielsweise notwendig sein kann, mehr Mitarbeitende einzustellen.
+
+
+​​ABC-Teile Kostenberechnung​
+
+Schätzung aus ähnlichen Artikeln im Portfolio
+Schätzung aus Vergleich auf dem Markt
+
+
+Radikalität der Portfoliobereinigung​
+
+Hygiene: Bereinige im Produktportfolio und Sortiment nur offensichtliche Altlasten, also Varianten ohne Absatz im letzten Jahr und Doppelungen ohne eigenen Kundennutzen. Ändere den Kern des Sortiments nicht. Nenne jede Änderung mit Begründung und zeige, dass Umsatz und Kundenbindung unverändert bleiben.​
+
+2. Behutsam: Streiche im Produktportfolio und Sortiment nur Varianten im unteren Umsatzbereich, deren Kunden auf eine andere Variante ausweichen können. Prüfe jeden Vorschlag auf Umsatzverlust unter einer festen Grenze, trenne Streichen von Ersatzangeboten und zeige die Wirkung auf Lagerbestände.​
+
+3. Spürbar: Lege Streichungen und Zusammenlegungen je Produktgruppe vor, mit Wirkung auf Lagerbestände und Lagerkosten, Produktion und Rüstaufwand sowie Umsatz und Kundenbindung. Kennzeichne Varianten, die Kunden nicht ersetzen können, und schlage für diese Alternativen vor.​
+
+4. Deutlich: Schlage vor, ganze Produktlinien zusammenzulegen oder auslaufen zu lassen. Zeige die Wirkung auf Produktion und Rüstaufwand sowie Lagerbestände und Lagerkosten über drei Jahre und kennzeichne jede Annahme zur Kundenbindung.​
+
+5. Radikal: Stelle das Produktportfolio und Sortiment grundlegend neu auf, auch wenn Kernprodukte betroffen sind. Entwirf ein schlankeres Portfolio mit weniger Rüstvorgängen und zeige Szenarien für Lagerbestände, Umsatz und Kundenbindung bis zum Verlust von Kunden. Kennzeichne alle Annahmen und nenne die Bedingungen, unter denen die Empfehlung kippt.​
+
+
+​Nachhaltigkeit
+
+. Keine eigene Beachtung: Umwelt bleibt bei der Variantenentscheidung außen vor. Entscheide nach Umsatz, Kosten und Kundenwunsch, ohne Emissionen oder Ressourcen zu erfassen.​
+
+2. Gesetzliche Mindestpflichten: Prüfe je Variante in Produktion und Energieverbrauch, Einkauf und Lieferkette sowie Logistik und Transport die gesetzlichen Vorgaben. Kennzeichne Varianten mit Lücken und nenne die Kosten der Anpassung.​
+
+3. Scope 1 erfassen: Erfasse im Bereich Produktion und Energieverbrauch die direkten Emissionen je Produktgruppe, besonders für Rüsten und Anfahren. Zeige, wie Variantenzahl und Losgröße sie verändern.​
+
+4. Scope 1 und 2 steuern: Erfasse im Bereich Produktion und Energieverbrauch die direkten Emissionen je Produktgruppe (Scope 1) sowie den eingekauften Strom und die Wärme (Scope 2). Erfasse im Bereich Logistik und Transport die Fahrten eigener Fahrzeuge. Bewerte jede Streichung oder Zusammenlegung von Varianten nach ihrer Wirkung auf diese Emissionen, gewichte Varianten mit hohem Energie- und Rüstaufwand vorrangig und kennzeichne alle Annahmen.​
+
+5. Scope 1 bis 3 erfüllen und SDG 12 verfolgen: Erfasse im Bereich Produktion und Energieverbrauch die direkten Emissionen (Scope 1) sowie Ressourceneinsatz und Abfall je Variante, im Bereich Einkauf und Lieferkette die Emissionen der Zulieferer je Variante (Scope 3) und im Bereich Logistik und Transport die vor- und nachgelagerten Transporte (Scope 3). Ordne die Ergebnisse den Zielen 12.2 und 12.5 zu, gewichte Varianten mit dem größten Anteil an Emissionen und Abfall vorrangig und kennzeichne jede Datenlücke als Annahme.​
+
+
+​Losgrößenflexibilität​
+
+Große, feste Serien: Der Betrieb strebt lange, feste Serien mit wenigen Formatwechseln an, damit die Maschinen gut ausgelastet sind.​
+
+2. Überwiegend große Lose: Der Betrieb will die meisten Aufträge in großen Losen fertigen, kleinere Aufträge bündeln und den Rüstaufwand je Stück niedrig halten.​
+
+3. Gemischte Losgrößen: Der Betrieb will große und kleine Lose gleichwertig beherrschen und die Reihenfolge so planen, dass Rüstzeiten gering bleiben.​
+
+4. Überwiegend kleine Lose: Der Betrieb will kleine Lose als Normalfall fahren, mit schnellem Umrüsten und einer flexiblen Auftragsreihenfolge.​
+
+5. Losgröße eins: Kunden sollen jeden Auftrag in beliebiger Menge und mit eigenem Format bestellen können, ohne dass Rüstzeiten die Kosten bestimmen.​
+
+Ideen:
+
+•	Analysiere nach Produkten mit deckungsgleichen Stückteilen
+•	Suche nach produkten die viel Kapazität in anspruch nehmen aber verhältnismäßig wenig gewinn
+•	Mache vorschläge zu möglichen innerbetrieblichen Normierungen z.B. viele ähnliche Schrauben
+•	Suche im Internet nach mitbewerbern und gleiche produktportfolio ab, finde Lücken
+•	Suche im Internet nach Innovationen in der Produktart
+•	Wenn Anpassungen vorgenommen werden: Kostenschätzung über Verfahren für A B C Teilkostenbestimmung – vergleich mit anderen und im netz bei c teilen, beachte auch Menge die du kalkulierst
+
+
+​
+​
+
+

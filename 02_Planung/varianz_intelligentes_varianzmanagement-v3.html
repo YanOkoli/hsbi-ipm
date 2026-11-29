@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vArIanz – Intelligentes Varianzmanagement</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js & Annotation Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #072140;
+            margin: 0;
+        }
+
+        /* Wortmarke Akzent-Farbverlauf (nur für A und I) */
+        .logo-char-accent {
+            background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #0284C7;
+        }
+
+        /* Prozesspfeil-Navigation im Corporate-Design */
+        .process-step-group {
+            cursor: pointer;
+        }
+        .process-step-group .step-poly {
+            fill: #FFFFFF;
+            stroke: #CBD5E1;
+            stroke-width: 1.5;
+            transition: fill 0.2s ease, stroke 0.2s ease;
+        }
+        .process-step-group:hover:not(.disabled-step):not(.active-step) .step-poly {
+            fill: #F0F9FF;
+            stroke: #0284C7;
+        }
+        .process-step-group .step-badge-bg {
+            fill: #E2E8F0;
+            transition: fill 0.2s ease;
+        }
+        .process-step-group .step-badge-txt {
+            fill: #072140;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 700;
+            transition: fill 0.2s ease;
+        }
+        .process-step-group .step-label {
+            fill: #072140;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: fill 0.2s ease;
+        }
+        .process-step-group.active-step .step-poly {
+            fill: #072140;
+            stroke: #072140;
+        }
+        .process-step-group.active-step .step-badge-bg {
+            fill: #0284C7;
+        }
+        .process-step-group.active-step .step-badge-txt {
+            fill: #FFFFFF;
+        }
+        .process-step-group.active-step .step-label {
+            fill: #FFFFFF;
+        }
+        .process-step-group.disabled-step {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Scharfkantige Corporate Buttons im UNITY-Referenzstil */
+        .unity-btn {
+            display: flex;
+            align-items: stretch;
+            border: 1.5px solid #072140;
+            background-color: #FFFFFF;
+            color: #072140;
+            transition: all 0.2s ease;
+            text-align: left;
+            cursor: pointer;
+        }
+        .unity-btn .icon-box {
+            width: 3.75rem;
+            background-color: #072140;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease;
+        }
+        .unity-btn:hover, .unity-btn.active-btn {
+            border-color: #0284C7;
+            background-color: #F4F8FB;
+        }
+        .unity-btn:hover .icon-box, .unity-btn.active-btn .icon-box {
+            background-color: #0284C7;
+        }
+
+        /* Navigation Step Buttons (Zurück / Weiter) */
+        .nav-step-btn {
+            display: inline-flex;
+            align-items: stretch;
+            height: 3.25rem;
+            border: 1.5px solid #072140;
+            background-color: #FFFFFF;
+            color: #072140;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .nav-step-btn .nav-icon-box {
+            width: 3.25rem;
+            background-color: #F4F8FB;
+            color: #072140;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+        .nav-step-btn:hover:not(:disabled) {
+            border-color: #0284C7;
+            background-color: #F4F8FB;
+        }
+        .nav-step-btn:hover:not(:disabled) .nav-icon-box {
+            background-color: #0284C7;
+            color: #FFFFFF;
+        }
+        .nav-step-btn.primary-action {
+            border-color: #0284C7;
+            background-color: #072140;
+            color: #FFFFFF;
+        }
+        .nav-step-btn.primary-action .nav-icon-box {
+            background-color: #0284C7;
+            color: #FFFFFF;
+        }
+        .nav-step-btn.primary-action:hover:not(:disabled) {
+            background-color: #0284C7;
+        }
+        .nav-step-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* X-Achsen-Buttons für Produktsituation */
+        .xaxis-phase-btn {
+            border: 1.5px solid #CBD5E1;
+            background-color: #F4F8FB;
+            color: #072140;
+            transition: all 0.2s ease;
+        }
+        .xaxis-phase-btn:hover {
+            border-color: #0284C7;
+            background-color: #E0F2FE;
+        }
+        .xaxis-phase-btn.active {
+            border-color: #072140;
+            background-color: #072140;
+            color: #FFFFFF;
+        }
+
+        /* Strategie-Buttons bei Auftragsabwicklungsstrategie */
+        .strategy-type-btn {
+            border: 1.5px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: #072140;
+            transition: all 0.2s ease;
+        }
+        .strategy-type-btn.active {
+            border-color: #072140;
+            background-color: #072140;
+            color: #FFFFFF;
+        }
+
+        /* Scharfkantige 5-Stufen-Schieberegler */
+        input[type=range].corp-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range].corp-range::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #CBD5E1;
+            border: 1px solid #94A3B8;
+        }
+        input[type=range].corp-range::-webkit-slider-thumb {
+            height: 22px;
+            width: 16px;
+            background: #0284C7;
+            border: 2px solid #072140;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+        }
+        .preset-btn.active-preset {
+            border-color: #072140 !important;
+            background-color: #E0F2FE !important;
+        }
+        .svg-transition {
+            transition: all 0.25s ease;
+        }
+
+        /* Dropdown-Optionen immer in Schwarz darstellen, Platzhalter in Grau */
+        select option {
+            color: #000000;
+            background-color: #FFFFFF;
+            font-weight: 600;
+        }
+        select option[value=""] {
+            color: #94A3B8;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+    <!-- 1. FIXIERTES LOGO OBEN LINKS + FIXIERTER ZWEIFARBIGER STREIFEN BEIM RUNTERSCROLLEN -->
+    <header id="main-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-24 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-4 group focus:outline-none">
+                <!-- vArIanz "V"-Netzwerk Signet SVG -->
+                <svg class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0" viewBox="0 0 130 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="vLeftGrad" x1="15" y1="15" x2="70" y2="102" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#072140"/>
+                            <stop offset="55%" stop-color="#0B4F8A"/>
+                            <stop offset="100%" stop-color="#072140"/>
+                        </linearGradient>
+                        <linearGradient id="vRightGrad" x1="60" y1="102" x2="112" y2="15" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0B4F8A"/>
+                            <stop offset="55%" stop-color="#0284C7"/>
+                            <stop offset="100%" stop-color="#14B8A6"/>
+                        </linearGradient>
+                        <linearGradient id="nodeCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="100%" stop-color="#14B8A6"/>
+                        </linearGradient>
+                        <filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                        </filter>
+                    </defs>
+
+                    <!-- Geometrischer V-Körper -->
+                    <polygon points="18,18 44,18 71,100 56,100" fill="url(#vLeftGrad)" />
+                    <polygon points="84,18 110,18 71,100 56,100" fill="url(#vRightGrad)" />
+
+                    <!-- Äußere & innere Netzwerk-Verbindungslinien -->
+                    <g stroke="#0284C7" stroke-width="1.6" opacity="0.85">
+                        <line x1="18" y1="18" x2="68" y2="10" />
+                        <line x1="68" y1="10" x2="110" y2="18" />
+                        <line x1="68" y1="10" x2="64" y2="33" />
+                        <line x1="68" y1="10" x2="94" y2="35" />
+                        <line x1="18" y1="58" x2="36" y2="37" />
+                        <line x1="18" y1="58" x2="45" y2="54" />
+                        <line x1="18" y1="58" x2="35" y2="80" />
+                        <line x1="35" y1="80" x2="63" y2="100" />
+                        <line x1="35" y1="80" x2="55" y2="75" />
+                        <line x1="112" y1="62" x2="94" y2="35" />
+                        <line x1="112" y1="62" x2="84" y2="62" />
+                        <line x1="112" y1="62" x2="80" y2="82" />
+                    </g>
+
+                    <!-- Weiße / helle neuronale Mesh-Linien innerhalb des V -->
+                    <g stroke="#E0F2FE" stroke-width="1.65" opacity="0.95">
+                        <line x1="18" y1="18" x2="36" y2="37" />
+                        <line x1="36" y1="37" x2="64" y2="33" />
+                        <line x1="36" y1="37" x2="45" y2="54" />
+                        <line x1="64" y1="33" x2="45" y2="54" />
+                        <line x1="64" y1="33" x2="73" y2="48" />
+                        <line x1="64" y1="33" x2="94" y2="35" />
+                        <line x1="94" y1="35" x2="110" y2="18" />
+                        <line x1="94" y1="35" x2="73" y2="48" />
+                        <line x1="94" y1="35" x2="84" y2="62" />
+                        <line x1="45" y1="54" x2="73" y2="48" />
+                        <line x1="45" y1="54" x2="55" y2="75" />
+                        <line x1="45" y1="54" x2="84" y2="62" />
+                        <line x1="73" y1="48" x2="84" y2="62" />
+                        <line x1="73" y1="48" x2="55" y2="75" />
+                        <line x1="84" y1="62" x2="55" y2="75" />
+                        <line x1="84" y1="62" x2="80" y2="82" />
+                        <line x1="84" y1="62" x2="63" y2="100" />
+                        <line x1="55" y1="75" x2="80" y2="82" />
+                        <line x1="55" y1="75" x2="63" y2="100" />
+                        <line x1="80" y1="82" x2="63" y2="100" />
+                    </g>
+
+                    <!-- Knotenpunkte (Nodes) -->
+                    <circle cx="18" cy="18" r="5" fill="#072140" stroke="#0284C7" stroke-width="2.2" />
+                    <circle cx="18" cy="58" r="5.5" fill="#072140" stroke="#0284C7" stroke-width="2.2" />
+                    <circle cx="35" cy="80" r="4.5" fill="#072140" stroke="#38BDF8" stroke-width="2" />
+                    <circle cx="68" cy="10" r="5.5" fill="#0D9488" stroke="#5EEAD4" stroke-width="2" filter="url(#nodeGlow)" />
+                    <circle cx="110" cy="18" r="6.5" fill="url(#nodeCyanGrad)" stroke="#CCFBF1" stroke-width="2.2" filter="url(#nodeGlow)" />
+                    <circle cx="112" cy="62" r="5.5" fill="#0D9488" stroke="#5EEAD4" stroke-width="2" />
+                    <circle cx="36" cy="37" r="5" fill="url(#nodeCyanGrad)" stroke="#E0F2FE" stroke-width="1.8" />
+                    <circle cx="64" cy="33" r="6" fill="#0284C7" stroke="#BAE6FD" stroke-width="2.2" />
+                    <circle cx="94" cy="35" r="4.8" fill="#5EEAD4" stroke="#FFFFFF" stroke-width="1.8" filter="url(#nodeGlow)" />
+                    <circle cx="45" cy="54" r="4.8" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.8" />
+                    <circle cx="73" cy="48" r="4.5" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.8" />
+                    <circle cx="84" cy="62" r="6" fill="url(#nodeCyanGrad)" stroke="#CCFBF1" stroke-width="2" filter="url(#nodeGlow)" />
+                    <circle cx="55" cy="75" r="4.5" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.6" />
+                    <circle cx="80" cy="82" r="5.5" fill="#14B8A6" stroke="#99F6E4" stroke-width="2" />
+                    <circle cx="63" cy="100" r="6.2" fill="#072140" stroke="#14B8A6" stroke-width="2.5" />
+                </svg>
+
+                <!-- Wortmarke "vArIanz" -->
+                <div class="leading-none select-none">
+                    <div class="text-3xl sm:text-4xl font-extrabold tracking-tight flex items-baseline">
+                        <span class="text-[#072140]">v</span>
+                        <span class="logo-char-accent">A</span>
+                        <span class="text-[#072140]">r</span>
+                        <span class="logo-char-accent">I</span>
+                        <span class="text-[#072140]">anz</span>
+                    </div>
+                    <div class="text-[10px] sm:text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase mt-1">
+                        KI-BASIERTES VARIANTENMANAGEMENT
+                    </div>
+                </div>
+            </a>
+        </div>
+        <!-- Zweifarbiger Corporate-Streifen am unteren Header-Rand -->
+        <div id="header-scroll-stripe" class="opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="w-full h-2.5 bg-[#072140]"></div>
+            <div class="w-full h-1 bg-[#0284C7]"></div>
+        </div>
+    </header>
+
+    <!-- 2. HERO-BEREICH -->
+    <section id="hero-section" class="relative bg-[#072140] text-white overflow-hidden border-b-4 border-[#0284C7]">
+        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
+            <path d="M-50 210 C 320 60, 520 60, 820 210 C 1080 340, 1250 140, 1490 90" stroke="#0284C7" stroke-width="2"/>
+            <path d="M-50 210 C 320 120, 520 120, 820 210 C 1080 290, 1250 180, 1490 150" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M-50 210 C 320 280, 520 280, 820 210 C 1080 150, 1250 260, 1490 290" stroke="#14B8A6" stroke-width="1.5"/>
+            <path d="M-50 210 C 320 350, 520 350, 820 210 C 1080 90, 1250 320, 1490 360" stroke="#0284C7" stroke-width="2"/>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24">
+            <p class="text-sm sm:text-base font-bold uppercase tracking-widest text-[#38BDF8] mb-4">
+                Optimum zwischen Marktvarianz &amp; wettbewerbsfähiger Produktion – Das kann vArIanz
+            </p>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white max-w-4xl mb-6">
+                Vielfalt beherrschen. Komplexität reduzieren.
+            </h1>
+            <p class="text-lg sm:text-xl font-medium text-slate-200 max-w-3xl">
+                Profitabilität durch strukturiertes Modul- und Variantenmanagement
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. HAUPTBEREICH: 5-STUFEN PROZESSPFEIL-MENÜ & SEITEN -->
+    <main class="flex-grow bg-white">
+        <section id="wizard-top" class="max-w-7xl mx-auto px-6 lg:px-12 py-10 lg:py-14 scroll-mt-28">
+            
+            <!-- 5-STUFEN PROZESSPFEIL-MENÜ MIT PFEILKOPF "Ergebnis" -->
+            <div class="mb-10 border border-slate-300 bg-[#F4F8FB] p-2.5 sm:p-3.5 select-none">
+                <svg viewBox="0 0 1000 76" class="w-full h-auto block" role="navigation" aria-label="Prozessschritte">
+                    <!-- Schritt 1: Daten (Breite: 2 bis 164) -->
+                    <g id="step-tab-1" class="process-step-group active-step" onclick="goToSection(1)">
+                        <polygon class="step-poly" points="2,14 146,14 164,38 146,62 2,62" />
+                        <rect class="step-badge-bg" x="14" y="27" width="22" height="22" />
+                        <text x="25" y="42" text-anchor="middle" class="step-badge-txt">1</text>
+                        <text x="45" y="43" class="step-label">Daten</text>
+                    </g>
+
+                    <!-- Schritt 2: Kontext (Breite: 154 bis 334) -->
+                    <g id="step-tab-2" class="process-step-group" onclick="goToSection(2)">
+                        <polygon class="step-poly" points="154,14 316,14 334,38 316,62 154,62 172,38" />
+                        <rect class="step-badge-bg" x="182" y="27" width="22" height="22" />
+                        <text x="193" y="42" text-anchor="middle" class="step-badge-txt">2</text>
+                        <text x="213" y="43" class="step-label">Kontext</text>
+                    </g>
+
+                    <!-- Schritt 3: Strategien (Breite: 324 bis 518) -->
+                    <g id="step-tab-3" class="process-step-group" onclick="goToSection(3)">
+                        <polygon class="step-poly" points="324,14 500,14 518,38 500,62 324,62 342,38" />
+                        <rect class="step-badge-bg" x="352" y="27" width="22" height="22" />
+                        <text x="363" y="42" text-anchor="middle" class="step-badge-txt">3</text>
+                        <text x="383" y="43" class="step-label">Strategien</text>
+                    </g>
+
+                    <!-- Schritt 4: Projektmanagement (vergrößerte Breite: 508 bis 766) -->
+                    <g id="step-tab-4" class="process-step-group" onclick="goToSection(4)">
+                        <polygon class="step-poly" points="508,14 748,14 766,38 748,62 508,62 526,38" />
+                        <rect class="step-badge-bg" x="536" y="27" width="22" height="22" />
+                        <text x="547" y="42" text-anchor="middle" class="step-badge-txt">4</text>
+                        <text x="567" y="43" class="step-label">Projektmanagement</text>
+                    </g>
+
+                    <!-- Schritt 5: Pfeilkopf "Ergebnis" (Breite: 756 bis 998) -->
+                    <g id="step-tab-5" class="process-step-group" onclick="goToSection(5)">
+                        <polygon class="step-poly" points="756,14 948,14 948,3 998,38 948,73 948,62 756,62 774,38" />
+                        <rect class="step-badge-bg" x="784" y="27" width="22" height="22" />
+                        <text x="795" y="42" text-anchor="middle" class="step-badge-txt">5</text>
+                        <text x="815" y="43" class="step-label">Ergebnis</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- SEITE 1: DATEN                                                            -->
+            <!-- ========================================================================= -->
+            <div id="section-step-1" class="scroll-mt-28">
+                <div class="border-l-4 border-[#072140] pl-4 mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#072140] tracking-tight">
+                        Schnittstelle zu den Unternehmensdaten
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <!-- Button 1: ERP-System -->
+                    <div class="flex flex-col">
+                        <button type="button" id="btn-erp" onclick="handleErpAction()" class="unity-btn active-btn w-full h-16">
+                            <span class="icon-box">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                </svg>
+                            </span>
+                            <span class="px-6 flex items-center justify-between w-full font-bold text-base sm:text-lg">
+                                <span>ERP-System</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Button 2: JSON-Dateien hochladen -->
+                    <div class="flex flex-col">
+                        <input type="file" id="json-upload-input" accept=".json,application/json" class="hidden" onchange="handleFileSelect(event)">
+                        <button type="button" id="btn-json" onclick="document.getElementById('json-upload-input').click()" class="unity-btn w-full h-16">
+                            <span class="icon-box">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12L8 8m4-4l4 4"/>
+                                </svg>
+                            </span>
+                            <span class="px-6 flex items-center justify-between w-full font-bold text-base sm:text-lg">
+                                <span>Individuelle JSON-Dateien zur Produktgruppe hochladen</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ausgabefeld – Konsistenzprüfung -->
+                <div class="border border-slate-300 bg-[#F4F8FB]">
+                    <div class="px-6 py-3 bg-[#E2E8F0]/60 border-b border-slate-300 flex flex-wrap items-center justify-between gap-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#072140]">
+                            Ausgabefeld – Konsistenzprüfung
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="setValidationResult('inconsistent', 'Datensatz #142: Modul-ID 'M-409' ohne gültige Schnittstellenreferenz')" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#072140] hover:text-[#072140] transition-colors cursor-pointer">
+                                Inkonsistent simulieren
+                            </button>
+                            <button type="button" onclick="setValidationResult('consistent')" class="px-3 py-1 text-xs font-semibold border border-[#0284C7] bg-white text-[#072140] hover:bg-[#F0F7FF] transition-colors cursor-pointer">
+                                Konsistent simulieren
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="output-box" class="p-8 min-h-[116px] flex items-center">
+                        <div id="output-idle" class="hidden text-slate-500 text-base">
+                            Bitte wählen Sie „ERP-System“ oder laden Sie eine JSON-Datei zur Produktgruppe hoch.
+                        </div>
+                        <div id="output-inconsistent" class="hidden w-full border-l-4 border-red-700 bg-white p-6 border border-slate-200">
+                            <p class="text-lg font-bold text-red-900">
+                                Ihre Daten sind inkonsistent an der Stelle <span id="error-location" class="font-mono underline">Datensatz #142: Modul-ID 'M-409' ohne gültige Schnittstellenreferenz</span>… bitte erneut hochladen.
+                            </p>
+                        </div>
+                        <div id="output-consistent" class="w-full border-l-4 border-[#0284C7] bg-white p-6 border border-slate-200">
+                            <p class="text-lg font-bold text-[#072140]">
+                                Ihre Daten sind konsistent.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="continue-arrow-wrapper" class="mt-10 pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+                    <button type="button" disabled class="nav-step-btn" aria-label="Zurück">
+                        <span class="nav-icon-box">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                            </svg>
+                        </span>
+                        <span class="px-6 flex items-center">Zurück</span>
+                    </button>
+
+                    <button type="button" id="btn-step1-next" onclick="goToSection(2)" class="nav-step-btn primary-action" aria-label="Weiter zum Kontext">
+                        <span class="px-6 flex items-center">Weiter</span>
+                        <span class="nav-icon-box">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- SEITE 2: KONTEXT                                                          -->
+            <!-- ========================================================================= -->
+            <div id="section-step-2" class="hidden scroll-mt-28 space-y-8">
+                <div class="border-l-4 border-[#072140] pl-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#072140] tracking-tight">
+                        Kontext
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                        <label for="unternehmenstyp-select" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Unternehmenstyp
+                        </label>
+                        <div class="relative">
+                            <select id="unternehmenstyp-select" onchange="updateSelectStyle(this)" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                                <option value="" disabled selected hidden>auswählen</option>
+                                <option value="Start Up">Start Up</option>
+                                <option value="KMU">KMU</option>
+                                <option value="mittelständisch">mittelständisch</option>
+                                <option value="Konzern">Konzern</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[#072140] text-white flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                        <label for="marktpositionierung-select" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Marktpositionierung
+                        </label>
+                        <div class="relative">
+                            <select id="marktpositionierung-select" onchange="updateSelectStyle(this)" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                                <option value="" disabled selected hidden>auswählen</option>
+                                <option value="Preisführer/Kostenführerschaft">Preisführer / Kostenführerschaft</option>
+                                <option value="Qualitäts- & Innovationsführer">Qualitäts- &amp; Innovationsführer</option>
+                                <option value="Differenzierungsstrategie">Differenzierungsstrategie</option>
+                                <option value="Nischenstrategie (Fokusstrategie)">Nischenstrategie (Fokusstrategie)</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[#072140] text-white flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                        <label for="branche-select" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Branche
+                        </label>
+                        <div class="relative">
+                            <select id="branche-select" onchange="updateSelectStyle(this)" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                                <option value="" disabled selected hidden>auswählen</option>
+                                <option value="Verpackungsindustrie">Verpackungsindustrie</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[#072140] text-white flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                        <label for="produktgruppe-input" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Produktgruppenbezeichnung
+                        </label>
+                        <input type="text" id="produktgruppe-input" value="" placeholder="Produktgruppenbezeichnung eingeben..." class="w-full h-14 px-5 bg-white border border-[#072140] text-[#072140] font-semibold text-base placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-5 sm:p-6 flex flex-col justify-between">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Produktsituation
+                        </span>
+                        <div class="bg-white border border-slate-300 p-3 sm:p-4 flex-1 flex flex-col justify-between relative">
+                            <div class="w-full relative h-[250px] sm:h-[270px]">
+                                <canvas id="lifecycleChart"></canvas>
+                            </div>
+                            <div id="xaxis-buttons-container" class="grid grid-cols-4 gap-1.5 mt-2 pt-2.5 border-t border-slate-200">
+                                <button type="button" onclick="selectPhase(0)" id="btn-phase-0" class="xaxis-phase-btn active h-9 px-1 text-[11px] sm:text-xs font-bold uppercase tracking-tight text-center cursor-pointer truncate">Gründung</button>
+                                <button type="button" onclick="selectPhase(1)" id="btn-phase-1" class="xaxis-phase-btn h-9 px-1 text-[11px] sm:text-xs font-bold uppercase tracking-tight text-center cursor-pointer truncate">Wachstum</button>
+                                <button type="button" onclick="selectPhase(2)" id="btn-phase-2" class="xaxis-phase-btn h-9 px-1 text-[11px] sm:text-xs font-bold uppercase tracking-tight text-center cursor-pointer truncate">Reife</button>
+                                <button type="button" onclick="selectPhase(3)" id="btn-phase-3" class="xaxis-phase-btn h-9 px-1 text-[11px] sm:text-xs font-bold uppercase tracking-tight text-center cursor-pointer truncate">Sättigung</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-5 sm:p-6 flex flex-col justify-between">
+                        <span class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                            Auftragsabwicklungsstrategie
+                        </span>
+                        <div class="bg-white border border-slate-300 p-3 sm:p-4 flex-1 flex flex-col justify-between">
+                            <div class="relative">
+                                <div class="grid grid-cols-12 gap-0 border-b-2 border-[#072140] pb-2.5 mb-1.5 font-bold text-[#072140]">
+                                    <div class="col-span-4 flex items-end pr-2 leading-tight"></div>
+                                    <div class="col-span-8 relative">
+                                        <div class="grid grid-cols-4 h-full text-center text-[10px] xl:text-[11px] leading-tight">
+                                            <div class="px-0.5 flex items-end justify-center pb-0.5">Design /<br>Konstruktion</div>
+                                            <div class="px-0.5 flex items-end justify-center pb-0.5">Beschaffung &amp;<br>Teilefertigung</div>
+                                            <div class="px-0.5 flex items-end justify-center pb-0.5">End-<br>montage</div>
+                                            <div class="px-0.5 flex items-end justify-center pb-0.5">Aus-<br>lieferung</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="absolute top-[2.6rem] bottom-0 right-0 w-[66.6666%] grid grid-cols-4 pointer-events-none opacity-50">
+                                    <div class="border-l border-slate-300"></div>
+                                    <div class="border-l border-slate-300"></div>
+                                    <div class="border-l border-slate-300"></div>
+                                    <div class="border-l border-slate-300"></div>
+                                </div>
+                                <div class="strategy-row grid grid-cols-12 h-10 items-center border border-transparent border-b-slate-200 hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer relative" onclick="selectStrategy(0)">
+                                    <div class="col-span-4 pr-2 py-0.5"><button type="button" class="strategy-type-btn w-full h-8 px-2 text-left font-bold text-[11px] xl:text-xs flex items-center justify-between cursor-pointer truncate"><span class="truncate">Make-to-stock</span></button></div>
+                                    <div class="col-span-8 relative h-full flex items-center">
+                                        <div class="absolute left-0 w-[75%] border-t-[2.5px] border-dashed border-slate-400"></div>
+                                        <div class="absolute left-[75%] right-0 border-t-[2.5px] border-solid border-[#072140]"></div>
+                                        <div class="absolute left-[75%] -translate-x-1/2 flex items-center gap-0.5 bg-white px-1.5 py-0.5 z-10 border border-slate-300 transition-colors duration-200 opp-bg"><svg class="w-3 h-3 text-[#0284C7] fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="font-bold text-[10px] text-[#072140]">OPP</span></div>
+                                        <div class="absolute right-0 w-0 h-0 border-y-[4px] border-y-transparent border-l-[7px] border-l-[#072140]"></div>
+                                    </div>
+                                </div>
+                                <div class="strategy-row grid grid-cols-12 h-10 items-center border border-transparent border-b-slate-200 hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer relative" onclick="selectStrategy(1)">
+                                    <div class="col-span-4 pr-2 py-0.5"><button type="button" class="strategy-type-btn w-full h-8 px-2 text-left font-bold text-[11px] xl:text-xs flex items-center justify-between cursor-pointer truncate"><span class="truncate">Configure-to-order</span></button></div>
+                                    <div class="col-span-8 relative h-full flex items-center">
+                                        <div class="absolute left-0 w-[50%] border-t-[2.5px] border-dashed border-slate-400"></div>
+                                        <div class="absolute left-[50%] right-0 border-t-[2.5px] border-solid border-[#072140]"></div>
+                                        <div class="absolute left-[50%] -translate-x-1/2 flex items-center gap-0.5 bg-white px-1.5 py-0.5 z-10 border border-slate-300 transition-colors duration-200 opp-bg"><svg class="w-3 h-3 text-[#0284C7] fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="font-bold text-[10px] text-[#072140]">OPP</span></div>
+                                        <div class="absolute right-0 w-0 h-0 border-y-[4px] border-y-transparent border-l-[7px] border-l-[#072140]"></div>
+                                    </div>
+                                </div>
+                                <div class="strategy-row grid grid-cols-12 h-10 items-center border border-transparent border-b-slate-200 hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer relative" onclick="selectStrategy(2)">
+                                    <div class="col-span-4 pr-2 py-0.5"><button type="button" class="strategy-type-btn w-full h-8 px-2 text-left font-bold text-[11px] xl:text-xs flex items-center justify-between cursor-pointer truncate"><span class="truncate">Assemble-to-order</span></button></div>
+                                    <div class="col-span-8 relative h-full flex items-center">
+                                        <div class="absolute left-0 w-[50%] border-t-[2.5px] border-dashed border-slate-400"></div>
+                                        <div class="absolute left-[50%] right-0 border-t-[2.5px] border-solid border-[#072140]"></div>
+                                        <div class="absolute left-[50%] -translate-x-1/2 flex items-center gap-0.5 bg-white px-1.5 py-0.5 z-10 border border-slate-300 transition-colors duration-200 opp-bg"><svg class="w-3 h-3 text-[#0284C7] fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="font-bold text-[10px] text-[#072140]">OPP</span></div>
+                                        <div class="absolute right-0 w-0 h-0 border-y-[4px] border-y-transparent border-l-[7px] border-l-[#072140]"></div>
+                                    </div>
+                                </div>
+                                <div class="strategy-row grid grid-cols-12 h-10 items-center border border-transparent border-b-slate-200 hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer relative" onclick="selectStrategy(3)">
+                                    <div class="col-span-4 pr-2 py-0.5"><button type="button" class="strategy-type-btn w-full h-8 px-2 text-left font-bold text-[11px] xl:text-xs flex items-center justify-between cursor-pointer truncate"><span class="truncate">Make-to-order</span></button></div>
+                                    <div class="col-span-8 relative h-full flex items-center">
+                                        <div class="absolute left-0 w-[25%] border-t-[2.5px] border-dashed border-slate-400"></div>
+                                        <div class="absolute left-[25%] right-0 border-t-[2.5px] border-solid border-[#072140]"></div>
+                                        <div class="absolute left-[25%] -translate-x-1/2 flex items-center gap-0.5 bg-white px-1.5 py-0.5 z-10 border border-slate-300 transition-colors duration-200 opp-bg"><svg class="w-3 h-3 text-[#0284C7] fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="font-bold text-[10px] text-[#072140]">OPP</span></div>
+                                        <div class="absolute right-0 w-0 h-0 border-y-[4px] border-y-transparent border-l-[7px] border-l-[#072140]"></div>
+                                    </div>
+                                </div>
+                                <div class="strategy-row grid grid-cols-12 h-10 items-center border border-transparent border-b-slate-200 hover:bg-[#F4F8FB] transition-all duration-200 cursor-pointer relative" onclick="selectStrategy(4)">
+                                    <div class="col-span-4 pr-2 py-0.5"><button type="button" class="strategy-type-btn w-full h-8 px-2 text-left font-bold text-[11px] xl:text-xs flex items-center justify-between cursor-pointer truncate"><span class="truncate">Engineer-to-order</span></button></div>
+                                    <div class="col-span-8 relative h-full flex items-center">
+                                        <div class="absolute left-[0%] right-0 border-t-[2.5px] border-solid border-[#072140]"></div>
+                                        <div class="absolute left-[0%] flex items-center gap-0.5 bg-white px-1.5 py-0.5 z-10 border border-slate-300 transition-colors duration-200 opp-bg"><svg class="w-3 h-3 text-[#0284C7] fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="font-bold text-[10px] text-[#072140]">OPP</span></div>
+                                        <div class="absolute right-0 w-0 h-0 border-y-[4px] border-y-transparent border-l-[7px] border-l-[#072140]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-4 justify-center text-xs font-medium text-[#072140]">
+                                <div class="flex items-center gap-2"><div class="w-7 border-t-[2.5px] border-dashed border-slate-400"></div><span>Prognosegesteuert (Vorratsfertigung)</span></div>
+                                <div class="flex items-center gap-2"><div class="flex items-center"><div class="w-6 border-t-[2.5px] border-solid border-[#072140]"></div><div class="w-0 h-0 border-y-[3.5px] border-y-transparent border-l-[5px] border-l-[#072140]"></div></div><span>Kundenauftragsgesteuert</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+                    <button type="button" onclick="goToSection(1)" class="nav-step-btn" aria-label="Zurück zu Daten">
+                        <span class="nav-icon-box">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg>
+                        </span>
+                        <span class="px-6 flex items-center">Zurück</span>
+                    </button>
+                    <button type="button" onclick="goToSection(3)" class="nav-step-btn primary-action" aria-label="Weiter zu Strategien">
+                        <span class="px-6 flex items-center">Weiter</span>
+                        <span class="nav-icon-box">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- SEITE 3: STRATEGIEN                                                       -->
+            <!-- ========================================================================= -->
+            <div id="section-step-3" class="hidden space-y-10 scroll-mt-28">
+                <div class="border-l-4 border-[#072140] pl-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#072140] tracking-tight">
+                        Strategien
+                    </h2>
+                </div>
+
+                <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-4"><h3 class="text-sm sm:text-base font-bold text-[#072140]">Eigenerstellung oder Fremdbezug</h3></div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-[#072140] mb-1.5"><span>Make</span><span>Buy</span></div>
+                            <input type="range" id="strat-slider-1" min="1" max="5" step="1" value="3" class="corp-range">
+                            <div class="flex justify-between text-xs font-mono font-bold text-slate-500 mt-1.5 px-1"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-4"><h3 class="text-sm sm:text-base font-bold text-[#072140]">Radikalität der Portfoliobereinigung</h3></div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-[#072140] mb-1.5"><span>Gering / Schrittweise</span><span>Radikal</span></div>
+                            <input type="range" id="strat-slider-2" min="1" max="5" step="1" value="3" class="corp-range">
+                            <div class="flex justify-between text-xs font-mono font-bold text-slate-500 mt-1.5 px-1"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-4"><h3 class="text-sm sm:text-base font-bold text-[#072140]">Nachhaltigkeit</h3></div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-[#072140] mb-1.5"><span>relevant</span><span>vernachlässigbar</span></div>
+                            <input type="range" id="strat-slider-4" min="1" max="5" step="1" value="2" class="corp-range">
+                            <div class="flex justify-between text-xs font-mono font-bold text-slate-500 mt-1.5 px-1"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-300 bg-[#F4F8FB] p-4 sm:p-5 flex flex-col justify-between">
+                        <div class="mb-4"><h3 class="text-sm sm:text-base font-bold text-[#072140]">Losgrößenflexibilität</h3></div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-[#072140] mb-1.5"><span>gering</span><span>hoch</span></div>
+                            <input type="range" id="strat-slider-5" min="1" max="5" step="1" value="3" class="corp-range">
+                            <div class="flex justify-between text-xs font-mono font-bold text-slate-500 mt-1.5 px-1"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+                    <button type="button" onclick="goToSection(2)" class="nav-step-btn" aria-label="Zurück zum Kontext">
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg></span>
+                        <span class="px-6 flex items-center">Zurück</span>
+                    </button>
+                    <button type="button" onclick="goToSection(4)" class="nav-step-btn primary-action" aria-label="Weiter zu Projektmanagement">
+                        <span class="px-6 flex items-center">Weiter</span>
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- SEITE 4: PROJEKTMANAGEMENT                                                -->
+            <!-- ========================================================================= -->
+            <div id="section-step-4" class="hidden space-y-10 scroll-mt-28">
+                <div class="border-l-4 border-[#072140] pl-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#072140] tracking-tight">
+                        3-Achsen-Zielsystem des Projektmanagements
+                    </h2>
+                </div>
+
+                <div class="bg-white border border-slate-300 p-5 sm:p-6 flex flex-col max-w-5xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                        <div class="md:col-span-8 relative w-full bg-[#F8FAFC] border border-slate-200 flex items-center justify-center overflow-hidden select-none p-2">
+                            <svg id="triangleSvg" viewBox="0 0 700 510" class="w-full h-auto max-h-[450px] block">
+                                <defs>
+                                    <marker id="axisArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#072140"/>
+                                    </marker>
+                                    <linearGradient id="activePolyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.24"/>
+                                        <stop offset="50%" stop-color="#0284c7" stop-opacity="0.22"/>
+                                        <stop offset="100%" stop-color="#0d9488" stop-opacity="0.24"/>
+                                    </linearGradient>
+                                </defs>
+                                <g stroke="#e2e8f0" stroke-width="1" fill="none">
+                                    <polygon points="350,237.5 309.4,307.8 390.6,307.8" />
+                                    <polygon points="350,190 268.8,330.6 431.2,330.6" />
+                                    <polygon points="350,142.5 228.2,353.4 471.8,353.4" />
+                                    <polygon points="350,95 187.6,376.3 512.4,376.3" stroke-dasharray="3,3" stroke="#cbd5e1" />
+                                </g>
+                                <g stroke="#072140" stroke-width="2.2">
+                                    <line x1="350" y1="285" x2="350" y2="80" marker-end="url(#axisArrow)" />
+                                    <line x1="350" y1="285" x2="172" y2="387" marker-end="url(#axisArrow)" />
+                                    <line x1="350" y1="285" x2="528" y2="387" marker-end="url(#axisArrow)" />
+                                </g>
+                                <circle cx="350" cy="285" r="3.5" fill="#072140" />
+                                <polygon id="activePolygon" points="350,159.6 243.2,346.8 455.3,345.8" fill="url(#activePolyGrad)" stroke="#4f46e5" stroke-width="3" stroke-linejoin="round" class="svg-transition" />
+                                <circle id="pointQuality" cx="350" cy="159.6" r="8.5" fill="#4f46e5" stroke="#ffffff" stroke-width="3" class="svg-transition"/>
+                                <circle id="pointCost" cx="243.2" cy="346.8" r="8.5" fill="#10b981" stroke="#ffffff" stroke-width="3" class="svg-transition"/>
+                                <circle id="pointTime" cx="455.3" cy="345.8" r="8.5" fill="#0284c7" stroke="#ffffff" stroke-width="3" class="svg-transition"/>
+                                <text x="350" y="32" text-anchor="middle" class="text-[22px] font-bold fill-[#072140]">Leistungsziel</text>
+                                <text x="350" y="57" text-anchor="middle" class="text-[17.5px] font-medium fill-indigo-700">(hohe Qualität und Features)</text>
+                                <text x="16" y="438" text-anchor="start" class="text-[22px] font-bold fill-[#072140]">Kostenziele</text>
+                                <text x="16" y="463" text-anchor="start" class="text-[17.5px] font-medium fill-emerald-700">(niedrige Kosten)</text>
+                                <text x="684" y="438" text-anchor="end" class="text-[22px] font-bold fill-[#072140]">Terminziele</text>
+                                <text x="684" y="463" text-anchor="end" class="text-[17.5px] font-medium fill-sky-700">(kurze Reaktionszeit)</text>
+                            </svg>
+                        </div>
+
+                        <div class="md:col-span-4 flex flex-col justify-between bg-[#F4F8FB] border border-slate-300 p-4">
+                            <div class="flex flex-col gap-3 flex-grow justify-between">
+                                <button type="button" onclick="applyPreset('schnellschuss')" id="btn-preset-schnellschuss" class="preset-btn w-full flex items-center p-3.5 sm:p-4 border border-slate-300 bg-white hover:border-[#0284C7] hover:bg-[#F4F8FB] transition text-left cursor-pointer"><span class="text-base sm:text-lg font-bold text-[#072140]">Quick &amp; Dirty</span></button>
+                                <button type="button" onclick="applyPreset('overengineering')" id="btn-preset-overengineering" class="preset-btn w-full flex items-center p-3.5 sm:p-4 border border-slate-300 bg-white hover:border-[#0284C7] hover:bg-[#F4F8FB] transition text-left cursor-pointer"><span class="text-base sm:text-lg font-bold text-[#072140]">Overengineering</span></button>
+                                <button type="button" onclick="applyPreset('express')" id="btn-preset-express" class="preset-btn w-full flex items-center p-3.5 sm:p-4 border border-slate-300 bg-white hover:border-[#0284C7] hover:bg-[#F4F8FB] transition text-left cursor-pointer"><span class="text-base sm:text-lg font-bold text-[#072140]">Fast-Track-Exzellenz</span></button>
+                                <button type="button" onclick="applyPreset('ausgewogen')" id="btn-preset-ausgewogen" class="preset-btn active-preset w-full flex items-center p-3.5 sm:p-4 border border-slate-300 bg-white hover:border-[#0284C7] hover:bg-[#F4F8FB] transition text-left cursor-pointer"><span class="text-base sm:text-lg font-bold text-[#072140]">Balanced</span></button>
+                                <button type="button" onclick="applyPreset('gutguenstig')" id="btn-preset-gutguenstig" class="preset-btn w-full flex items-center p-3.5 sm:p-4 border border-slate-300 bg-white hover:border-[#0284C7] hover:bg-[#F4F8FB] transition text-left cursor-pointer"><span class="text-base sm:text-lg font-bold text-[#072140]">Smart Budget</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+                    <button type="button" onclick="goToSection(3)" class="nav-step-btn" aria-label="Zurück zu Strategien">
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg></span>
+                        <span class="px-6 flex items-center">Zurück</span>
+                    </button>
+                    <button type="button" onclick="goToSection(5)" class="nav-step-btn primary-action" aria-label="Weiter zum Ergebnis">
+                        <span class="px-6 flex items-center">Weiter</span>
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ========================================================================= -->
+            <!-- SEITE 5: ERGEBNIS                                                         -->
+            <!-- ========================================================================= -->
+            <div id="section-step-5" class="hidden space-y-10 scroll-mt-28">
+                <div class="border-l-4 border-[#072140] pl-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-[#072140] tracking-tight">
+                        Individuell generierte Optimierungsvorschläge für die Produktgruppe <span id="synthese-produktgruppe-name" class="text-[#0284C7]">Ihre Produktgruppe</span>
+                    </h2>
+                </div>
+
+                <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+                        <div class="md:col-span-6">
+                            <label for="ergebnis-format-select" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
+                                Darstellungsformat des Ergebnisses
+                            </label>
+                            <div class="relative">
+                                <select id="ergebnis-format-select" onchange="updateSelectStyle(this)" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                                    <option value="" disabled selected hidden>auswählen</option>
+                                    <option value="Ergebnismatrix">Ergebnismatrix</option>
+                                    <option value="Bulletpoints">Bulletpoints</option>
+                                    <option value="Bericht">Bericht</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 w-14 bg-[#072140] text-white flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-6">
+                            <button type="button" id="btn-synthesize-result" onclick="triggerErgebnisSynthese()" class="unity-btn active-btn w-full h-14">
+                                <span class="icon-box">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </span>
+                                <span class="px-6 flex items-center justify-between w-full font-bold text-base sm:text-lg">
+                                    <span>Ergebnis synthetisieren</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ergebnis-loading-container" class="hidden border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                    <div class="mb-3 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-[#072140]">
+                            Synthese-Ausgabe (<span id="selected-format-label" class="text-[#0284C7]">Ergebnismatrix</span>)
+                        </span>
+                    </div>
+                    <div class="w-full min-h-[340px] bg-white border border-[#072140] flex items-center justify-center p-8">
+                        <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-[#0284C7] animate-spin" role="status" aria-label="Lädt"></div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200">
+                    <button type="button" onclick="goToSection(4)" class="nav-step-btn" aria-label="Zurück zu Projektmanagement">
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M15 19l-7-7 7-7"/></svg></span>
+                        <span class="px-6 flex items-center">Zurück</span>
+                    </button>
+                    <button type="button" disabled class="nav-step-btn" aria-label="Weiter">
+                        <span class="px-6 flex items-center">Weiter</span>
+                        <span class="nav-icon-box"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M9 5l7 7-7 7"/></svg></span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        var erpToggleConsistent = false;
+        var isDataConsistent = true;
+        var currentSectionStep = 1;
+        var currentPhaseIndex = 0;
+
+        function updateSelectStyle(selectEl) {
+            if (!selectEl) return;
+            if (selectEl.value === '') {
+                selectEl.classList.add('text-slate-400', 'font-normal');
+                selectEl.classList.remove('text-black', 'font-bold');
+            } else {
+                selectEl.classList.remove('text-slate-400', 'font-normal');
+                selectEl.classList.add('text-black', 'font-bold');
+            }
+        }
+
+        function goToSection(stepNumber) {
+            if (stepNumber < 1 || stepNumber > 5) return;
+            if (stepNumber > 1 && !isDataConsistent) return;
+
+            currentSectionStep = stepNumber;
+
+            if (stepNumber === 5) {
+                var pgInput = document.getElementById('produktgruppe-input');
+                var pgTarget = document.getElementById('synthese-produktgruppe-name');
+                if (pgTarget) {
+                    var val = pgInput && pgInput.value.trim() !== '' ? pgInput.value.trim() : 'Ihre Produktgruppe';
+                    pgTarget.textContent = val;
+                }
+            }
+
+            for (var i = 1; i <= 5; i++) {
+                var sec = document.getElementById('section-step-' + i);
+                var tab = document.getElementById('step-tab-' + i);
+
+                if (sec) {
+                    if (i === stepNumber) {
+                        sec.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                }
+
+                if (tab) {
+                    tab.classList.remove('active-step', 'disabled-step');
+                    if (i === stepNumber) {
+                        tab.classList.add('active-step');
+                    } else if (!isDataConsistent && i > 1) {
+                        tab.classList.add('disabled-step');
+                    }
+                }
+            }
+
+            if (stepNumber === 2 && window.lifecycleChartInstance) {
+                setTimeout(function() {
+                    window.lifecycleChartInstance.resize();
+                    syncXAxisButtonsAlignment(window.lifecycleChartInstance);
+                }, 40);
+            }
+
+            var topAnchor = document.getElementById('wizard-top');
+            if (topAnchor) {
+                topAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function triggerErgebnisSynthese() {
+            var loadingContainer = document.getElementById('ergebnis-loading-container');
+            var formatSelect = document.getElementById('ergebnis-format-select');
+            var formatLabel = document.getElementById('selected-format-label');
+
+            if (formatSelect && formatLabel) {
+                formatLabel.textContent = formatSelect.value !== '' ? formatSelect.value : 'Standard';
+            }
+            if (loadingContainer) {
+                loadingContainer.classList.remove('hidden');
+                loadingContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function handleErpAction() {
+            document.getElementById('btn-erp').classList.add('active-btn');
+            document.getElementById('btn-json').classList.remove('active-btn');
+
+            if (erpToggleConsistent) {
+                setValidationResult('consistent');
+            } else {
+                setValidationResult('inconsistent', "ERP-Stammsatz PG-402 / Attribut 'Spannung_800V' (Regelkonflikt #R-109)");
+            }
+            erpToggleConsistent = !erpToggleConsistent;
+        }
+
+        function handleFileSelect(event) {
+            var file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('btn-json').classList.add('active-btn');
+            document.getElementById('btn-erp').classList.remove('active-btn');
+
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                var content = e.target.result;
+                try {
+                    var parsed = JSON.parse(content);
+                    if (
+                        parsed.konsistent === false ||
+                        parsed.consistent === false ||
+                        parsed.error ||
+                        (Array.isArray(parsed) && parsed.length === 0) ||
+                        Object.keys(parsed).length === 0
+                    ) {
+                        var fehlerStelle = parsed.stelle || parsed.errorLocation || ("Datei '" + file.name + "' / Fehlende Pflichtattribute in Produktgruppe");
+                        setValidationResult('inconsistent', fehlerStelle);
+                    } else {
+                        setValidationResult('consistent');
+                    }
+                } catch (syntaxError) {
+                    setValidationResult('inconsistent', "Datei '" + file.name + "' (" + syntaxError.message + ")");
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function setValidationResult(status, locationText) {
+            var idleEl = document.getElementById('output-idle');
+            var inconsistentEl = document.getElementById('output-inconsistent');
+            var consistentEl = document.getElementById('output-consistent');
+            var arrowWrapper = document.getElementById('continue-arrow-wrapper');
+            var nextBtn = document.getElementById('btn-step1-next');
+            var errorLocationEl = document.getElementById('error-location');
+
+            idleEl.classList.add('hidden');
+
+            if (status === 'inconsistent') {
+                isDataConsistent = false;
+                if (locationText) {
+                    errorLocationEl.textContent = locationText;
+                }
+                inconsistentEl.classList.remove('hidden');
+                consistentEl.classList.add('hidden');
+                arrowWrapper.classList.add('hidden');
+                if (nextBtn) nextBtn.disabled = true;
+                goToSection(1);
+            } else if (status === 'consistent') {
+                isDataConsistent = true;
+                inconsistentEl.classList.add('hidden');
+                consistentEl.classList.remove('hidden');
+                arrowWrapper.classList.remove('hidden');
+                if (nextBtn) nextBtn.disabled = false;
+                goToSection(currentSectionStep);
+            }
+        }
+
+        var lifecycleChart = null;
+
+        function initLifecycleChart() {
+            if (typeof Chart === 'undefined') return;
+
+            var annotationPlugin = window['chartjs-plugin-annotation'];
+            if (annotationPlugin) {
+                Chart.register(annotationPlugin);
+            }
+
+            var labels = Array.from({length: 21}, function(_, i) { return i.toString(); });
+            var dataUmsatz = [5, 8, 12, 16, 20, 26, 35, 46, 58, 68, 76, 82, 85, 86, 84, 80, 74, 66, 56, 46, 36];
+            var dataGewinn = [-20, -18, -16, -14, -12, -9, -4, 1, 8, 15, 22, 27, 30, 29, 26, 21, 15, 8, 1, -5, -10];
+            
+            var dataVerbesserung = Array(21).fill(null);
+            dataVerbesserung[15] = dataUmsatz[15];
+            dataVerbesserung[16] = 84;
+            dataVerbesserung[17] = 88;
+            dataVerbesserung[18] = 92;
+            dataVerbesserung[19] = 96;
+            dataVerbesserung[20] = 100;
+
+            var xAxisAlignmentPlugin = {
+                id: 'xAxisAlignment',
+                afterLayout: function(chart) {
+                    syncXAxisButtonsAlignment(chart);
+                }
+            };
+
+            if (window.lifecycleChartInstance) {
+                window.lifecycleChartInstance.destroy();
+            }
+
+            var canvasEl = document.getElementById('lifecycleChart');
+            if (!canvasEl) return;
+            var ctx = canvasEl.getContext('2d');
+            lifecycleChart = new Chart(ctx, {
+                type: 'line',
+                plugins: [xAxisAlignmentPlugin],
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Umsatz',
+                            data: dataUmsatz,
+                            borderColor: '#0284C7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 0,
+                            pointHitRadius: 10,
+                            fill: false
+                        },
+                        {
+                            label: 'Anstieg durch Produktverbesserung',
+                            data: dataVerbesserung,
+                            borderColor: '#64748B',
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            pointRadius: 0,
+                            fill: false
+                        },
+                        {
+                            label: 'Gewinn',
+                            data: dataGewinn,
+                            borderColor: '#0D9488',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 0,
+                            pointHitRadius: 10,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        x: {
+                            display: false,
+                            grid: { display: false }
+                        },
+                        y: {
+                            grid: {
+                                color: function(context) { return context.tick.value === 0 ? '#072140' : 'rgba(7, 33, 64, 0.06)'; },
+                                lineWidth: function(context) { return context.tick.value === 0 ? 2 : 1; }
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    if(value === 0) return '0';
+                                    if(value === -20) return 'Entw.-Kosten';
+                                    return '';
+                                },
+                                font: { family: "'Inter', sans-serif", size: 10, weight: '600' },
+                                color: '#475569'
+                            },
+                            title: {
+                                display: true,
+                                text: 'Absatzmenge / Betrag',
+                                color: '#072140',
+                                font: { family: "'Inter', sans-serif", size: 11, weight: 'bold' }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#072140',
+                                font: { family: "'Inter', sans-serif", size: 11, weight: '600' },
+                                usePointStyle: true,
+                                boxWidth: 7,
+                                padding: 10
+                            }
+                        },
+                        tooltip: { enabled: false },
+                        annotation: {
+                            annotations: {
+                                activePhaseBox: {
+                                    type: 'box',
+                                    xMin: 0,
+                                    xMax: 5,
+                                    backgroundColor: 'rgba(2, 132, 199, 0.12)',
+                                    borderWidth: 0,
+                                    drawTime: 'beforeDatasetsDraw'
+                                },
+                                line1: { type: 'line', xMin: 5, xMax: 5, borderColor: '#CBD5E1', borderWidth: 1, borderDash: [4, 4] },
+                                line2: { type: 'line', xMin: 10, xMax: 10, borderColor: '#CBD5E1', borderWidth: 1, borderDash: [4, 4] },
+                                line3: { type: 'line', xMin: 15, xMax: 15, borderColor: '#CBD5E1', borderWidth: 1, borderDash: [4, 4] },
+                                breakEvenPoint: {
+                                    type: 'point',
+                                    xValue: 7,
+                                    yValue: 1,
+                                    backgroundColor: '#072140',
+                                    radius: 4,
+                                    label: {
+                                        content: 'Break-Even',
+                                        display: true,
+                                        position: 'bottom',
+                                        borderRadius: 0,
+                                        padding: 3,
+                                        font: { family: "'Inter', sans-serif", size: 10, weight: 'bold' },
+                                        color: '#072140',
+                                        backgroundColor: 'rgba(244, 248, 251, 0.92)'
+                                    }
+                                },
+                                gewinnMaxPoint: {
+                                    type: 'point',
+                                    xValue: 12,
+                                    yValue: 30,
+                                    backgroundColor: '#0D9488',
+                                    radius: 4,
+                                    label: {
+                                        content: 'Gewinnmaximum',
+                                        display: true,
+                                        position: 'top',
+                                        borderRadius: 0,
+                                        padding: 3,
+                                        font: { family: "'Inter', sans-serif", size: 10, weight: 'bold' },
+                                        color: '#0F766E',
+                                        yAdjust: -5,
+                                        backgroundColor: 'rgba(244, 248, 251, 0.92)'
+                                    }
+                                },
+                                umsatzMaxPoint: {
+                                    type: 'point',
+                                    xValue: 13,
+                                    yValue: 86,
+                                    backgroundColor: '#0284C7',
+                                    radius: 4,
+                                    label: {
+                                        content: 'Umsatzmaximum',
+                                        display: true,
+                                        position: 'top',
+                                        borderRadius: 0,
+                                        padding: 3,
+                                        font: { family: "'Inter', sans-serif", size: 10, weight: 'bold' },
+                                        color: '#0369A1',
+                                        yAdjust: -5,
+                                        backgroundColor: 'rgba(244, 248, 251, 0.92)'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            window.lifecycleChartInstance = lifecycleChart;
+        }
+
+        function syncXAxisButtonsAlignment(chart) {
+            var container = document.getElementById('xaxis-buttons-container');
+            if (!container || !chart || !chart.chartArea) return;
+            var leftPad = Math.max(0, chart.chartArea.left);
+            var rightPad = Math.max(0, chart.width - chart.chartArea.right);
+            container.style.paddingLeft = leftPad + 'px';
+            container.style.paddingRight = rightPad + 'px';
+        }
+
+        function selectPhase(phaseIndex) {
+            currentPhaseIndex = phaseIndex;
+            document.querySelectorAll('.xaxis-phase-btn').forEach(function(btn, idx) {
+                if (idx === phaseIndex) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            var phaseRanges = [
+                { min: 0, max: 5 },
+                { min: 5, max: 10 },
+                { min: 10, max: 15 },
+                { min: 15, max: 20 }
+            ];
+            
+            if (lifecycleChart && lifecycleChart.options.plugins.annotation) {
+                lifecycleChart.options.plugins.annotation.annotations.activePhaseBox.xMin = phaseRanges[phaseIndex].min;
+                lifecycleChart.options.plugins.annotation.annotations.activePhaseBox.xMax = phaseRanges[phaseIndex].max;
+                lifecycleChart.update();
+            }
+        }
+
+        var selectedIndex = 1;
+
+        function selectStrategy(index) {
+            var rows = document.querySelectorAll('.strategy-row');
+            
+            if (selectedIndex === index) {
+                selectedIndex = -1;
+                rows.forEach(function(row) {
+                    row.classList.remove('opacity-35', 'bg-[#E0F2FE]', 'z-10', 'border-[#0284C7]');
+                    row.classList.add('border-b-slate-200');
+                    
+                    var typeBtn = row.querySelector('.strategy-type-btn');
+                    if (typeBtn) typeBtn.classList.remove('active');
+
+                    var oppBg = row.querySelector('.opp-bg');
+                    if (oppBg) {
+                        oppBg.classList.remove('bg-[#072140]', 'border-[#072140]');
+                        oppBg.classList.add('bg-white', 'border-slate-300');
+                        var label = oppBg.querySelector('span');
+                        if (label) label.classList.replace('text-white', 'text-[#072140]');
+                    }
+                });
+                return;
+            }
+            
+            selectedIndex = index;
+            rows.forEach(function(row, i) {
+                var oppBg = row.querySelector('.opp-bg');
+                var typeBtn = row.querySelector('.strategy-type-btn');
+                
+                if (i === index) {
+                    row.classList.remove('opacity-35', 'border-b-slate-200');
+                    row.classList.add('bg-[#E0F2FE]', 'z-10', 'border-[#0284C7]');
+                    
+                    if (typeBtn) typeBtn.classList.add('active');
+
+                    if (oppBg) {
+                        oppBg.classList.remove('bg-white', 'border-slate-300');
+                        oppBg.classList.add('bg-[#072140]', 'border-[#072140]');
+                        var label = oppBg.querySelector('span');
+                        if (label) label.classList.replace('text-[#072140]', 'text-white');
+                    }
+                } else {
+                    row.classList.remove('bg-[#E0F2FE]', 'z-10', 'border-[#0284C7]');
+                    row.classList.add('opacity-35', 'border-b-slate-200');
+                    
+                    if (typeBtn) typeBtn.classList.remove('active');
+
+                    if (oppBg) {
+                        oppBg.classList.remove('bg-[#072140]', 'border-[#072140]');
+                        oppBg.classList.add('bg-white', 'border-slate-300');
+                        var label = oppBg.querySelector('span');
+                        if (label) label.classList.replace('text-white', 'text-[#072140]');
+                    }
+                }
+            });
+        }
+
+        var triangleState = {
+            quality: 66,
+            cost: 65,
+            time: 64
+        };
+
+        var ORIGIN = { x: 350, y: 285 };
+        var MAX_RADIUS = 190;
+        var ANGLES = {
+            quality: -Math.PI / 2,
+            cost: (5 * Math.PI) / 6,
+            time: Math.PI / 6
+        };
+
+        function getAxisCoords(axis, percent) {
+            var r = (percent / 100) * MAX_RADIUS;
+            var angle = ANGLES[axis];
+            return {
+                x: +(ORIGIN.x + r * Math.cos(angle)).toFixed(1),
+                y: +(ORIGIN.y + r * Math.sin(angle)).toFixed(1)
+            };
+        }
+
+        function applyPreset(presetName) {
+            if (presetName === 'schnellschuss') {
+                triangleState.quality = 25;
+                triangleState.cost = 82;
+                triangleState.time = 88;
+            } else if (presetName === 'overengineering') {
+                triangleState.quality = 95;
+                triangleState.cost = 50;
+                triangleState.time = 50;
+            } else if (presetName === 'express') {
+                triangleState.quality = 85;
+                triangleState.time = 85;
+                triangleState.cost = 25;
+            } else if (presetName === 'gutguenstig') {
+                triangleState.quality = 85;
+                triangleState.cost = 85;
+                triangleState.time = 25;
+            } else if (presetName === 'ausgewogen') {
+                triangleState.quality = 66;
+                triangleState.cost = 65;
+                triangleState.time = 64;
+            }
+
+            clearPresetHighlight();
+            var btn = document.getElementById('btn-preset-' + presetName);
+            if (btn) {
+                btn.classList.add('active-preset');
+            }
+
+            updateTriangleUI();
+        }
+
+        function clearPresetHighlight() {
+            document.querySelectorAll('.preset-btn').forEach(function(btn) {
+                btn.classList.remove('active-preset');
+            });
+        }
+
+        function updateTriangleUI() {
+            var qCoords = getAxisCoords('quality', triangleState.quality);
+            var cCoords = getAxisCoords('cost', triangleState.cost);
+            var tCoords = getAxisCoords('time', triangleState.time);
+
+            var poly = document.getElementById('activePolygon');
+            if (poly) {
+                poly.setAttribute('points', qCoords.x + ',' + qCoords.y + ' ' + cCoords.x + ',' + cCoords.y + ' ' + tCoords.x + ',' + tCoords.y);
+            }
+
+            updateVertex('Quality', qCoords);
+            updateVertex('Cost', cCoords);
+            updateVertex('Time', tCoords);
+        }
+
+        function updateVertex(name, coords) {
+            var circle = document.getElementById('point' + name);
+            if (!circle) return;
+
+            circle.setAttribute('cx', coords.x);
+            circle.setAttribute('cy', coords.y);
+        }
+
+        function updateHeaderStripeOnScroll() {
+            var heroSection = document.getElementById('hero-section');
+            var headerEl = document.getElementById('main-header');
+            var stripeEl = document.getElementById('header-scroll-stripe');
+            if (!heroSection || !headerEl || !stripeEl) return;
+
+            var heroBottom = heroSection.getBoundingClientRect().bottom;
+            var headerHeight = headerEl.offsetHeight;
+
+            if (heroBottom <= headerHeight) {
+                stripeEl.classList.remove('opacity-0');
+                stripeEl.classList.add('opacity-100');
+            } else {
+                stripeEl.classList.remove('opacity-100');
+                stripeEl.classList.add('opacity-0');
+            }
+        }
+
+        window.addEventListener('scroll', updateHeaderStripeOnScroll, { passive: true });
+        window.addEventListener('resize', updateHeaderStripeOnScroll);
+
+        window.addEventListener('DOMContentLoaded', function() {
+            initLifecycleChart();
+            selectedIndex = -1;
+            selectStrategy(1);
+            applyPreset('ausgewogen');
+            updateHeaderStripeOnScroll();
+            document.querySelectorAll('select').forEach(function(sel) {
+                updateSelectStyle(sel);
+            });
+        });
+    </script>
+</body>
+</html>
