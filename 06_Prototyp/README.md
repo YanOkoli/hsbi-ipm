@@ -11,7 +11,8 @@ Weiterentwicklung des Klick-Prototyps aus `02_Planung/`. Plan, Entscheidungen un
 - Alle Eingaben stehen in `Varianz.state` (`js/state.js`). Neue Eingaben dort anlegen und im passenden `js/ui/schrittN-*.js` mit `Varianz.setze(...)` füllen.
 - Das JSON-Schema wird in `Varianz.daten.pruefe` (`js/daten/schnittstelle.js`) eingehängt.
 - Neue oder geänderte Textbausteine gehören in `js/prompt/prompt-bausteine.js`.
-- Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss dieselbe Antwortstruktur liefern.
+- Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss das Antwortformat aus `js/ki/antwortformat.js` liefern; die Darstellung prüft Antworten mit `Varianz.antwortformat.pruefe`.
+- Pflichtfelder für die Synthese stehen in `Varianz.PFLICHTFELDER` (`js/state.js`).
 - Skripte werden klassisch (ohne ES-Module) geladen, damit die Seite auch per `file://` läuft. Die Reihenfolge in `index.html` ist relevant.
 
 ## Fremdbibliotheken (`vendor/`)

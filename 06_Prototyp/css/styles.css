@@ -210,3 +210,24 @@ select option[value=""] {
     color: #94A3B8;
     font-weight: 400;
 }
+
+/* Druckansicht: nur die Synthese-Ausgabe drucken */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #ergebnis-loading-container,
+    #ergebnis-loading-container * {
+        visibility: visible;
+    }
+    #ergebnis-loading-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+    #ergebnis-export {
+        display: none !important;
+    }
+}

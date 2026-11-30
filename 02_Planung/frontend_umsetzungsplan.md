@@ -37,7 +37,8 @@ Leitlinien aus dem [Pflichtenheft-Entwurf](../01_Projektgrundlagen/entwurf_pflic
 | `js/daten/schnittstelle.js` | Einlesen und Prüfen der JSON-Daten; hier wird das Schema eingehängt |
 | `js/prompt/prompt-bausteine.js` | Textbausteine aus „Infos für Prompt.txt“ |
 | `js/prompt/prompt-builder.js` | Baut den Prompt aus dem Zustand und sammelt offene Punkte |
-| `js/ki/ki-client.js` | Schnittstelle zum KI-Modell, aktuell Demo-Modus |
+| `js/ki/antwortformat.js` | Antwortformat der KI (Vertrag für Demo-Modus und späteres Backend) samt Formatprüfung |
+| `js/ki/ki-client.js` | Schnittstelle zum KI-Modell, aktuell Demo-Modus mit Beispielantwort |
 | `js/ui/*.js` | Je Schritt die Oberflächenlogik |
 | `vendor/` | Tailwind, Chart.js und Annotation-Plugin lokal, damit die Demo offline läuft |
 
@@ -47,10 +48,10 @@ Leitlinien aus dem [Pflichtenheft-Entwurf](../01_Projektgrundlagen/entwurf_pflic
 | --- | --- | --- |
 | 0 Grundgerüst | Prototyp aufteilen, zentraler Zustand, alle Eingaben verdrahtet, Bibliotheken lokal, Demo-Ergebnis mit Prompt-Vorschau | **erledigt** am 30.11.2026 |
 | 1 Datenschnittstelle | Vorhandenes JSON-Schema ins Repo legen, Prüfung gegen Schema und Querverweise (z. B. Stückliste verweist auf existierendes Teil), konkrete Fehlerstellen, synthetischer Beispieldatensatz (als synthetisch gekennzeichnet) | bis 06.12.2026 |
-| 2 Eingaben schärfen | Pflichtfelder, Zusammenfassung vor der Synthese, Entwurfstexte abstimmen | teilweise erledigt am 30.11.2026 (Textbausteine ergänzt); Rest bis 06.12.2026 |
+| 2 Eingaben schärfen | Pflichtfelder, Zusammenfassung vor der Synthese, Entwurfstexte abstimmen | **erledigt** am 30.11.2026 bis auf die Abstimmung der Entwurfstexte |
 | 3 Kennzahlen | ABC nach Umsatz/Deckungsbeitrag, Gleichteile-Analyse über Stücklisten, Kapazität vs. Deckungsbeitrag, Normierungskandidaten; die Radikalitätsstufe steuert die Schwellenwerte | KW50 |
-| 4 KI-Anbindung | Modell/Anbieter entscheiden (Datenschutz!), kleines Backend, festes JSON-Antwortformat; Demo-Modus bleibt als Rückfallebene | KW50 |
-| 5 Ergebnis | Drei Darstellungsformate (Matrix, Stichpunkte, Bericht), Annahmen und Datenlücken, Export | KW50–51 |
+| 4 KI-Anbindung | Modell/Anbieter entscheiden (Datenschutz!), kleines Backend; das Antwortformat steht bereits (`js/ki/antwortformat.js`), Demo-Modus bleibt als Rückfallebene | KW50 |
+| 5 Ergebnis | Drei Darstellungsformate (Matrix, Stichpunkte, Bericht), Zielkonflikte, Annahmen und Datenlücken, Export als JSON und Druck | **erledigt** am 30.11.2026 mit Beispielantwort; mit echten Daten erneut prüfen |
 | 6 Testen und Probelauf | Testdatensätze (konsistent, fehlerhaft, Grenzfälle), Plausibilitätsprüfung, Probelauf für die Präsentation am 17.12.2026 | KW51 |
 
 Sobald das JSON-Schema im Repo liegt, können Daten-, Frontend- und Methodik-Arbeit parallel laufen: Das Schema ist der gemeinsame Vertrag.
@@ -60,9 +61,9 @@ Sobald das JSON-Schema im Repo liegt, können Daten-, Frontend- und Methodik-Arb
 Diese Punkte werden im Prototyp unter „Offene Punkte und Annahmen“ automatisch angezeigt, solange sie nicht geklärt sind.
 
 1. **Entwurfstexte abstimmen:** Am 30.11.2026 wurden in `js/prompt/prompt-bausteine.js` Texte ergänzt, die nicht aus „Infos für Prompt.txt“ stammen (markiert mit `entwurf: true`): Make or Buy (Stufen 1–5), Make-to-stock, Marktpositionierung (4 Strategien) und das Magische Dreieck (Profile und Achsen). Sie sind fachlich zu prüfen; danach `entwurf` entfernen. Für die Hausarbeit belastbare Quellen ergänzen (z. B. Porter für die Wettbewerbsstrategien, Olhager für MTS).
-2. **ERP-Button:** Die ERP-Anbindung ist laut Pflichtenheft nicht im Umfang; der Button simuliert weiterhin. Entscheiden: Demo-Datensatz laden oder als „geplant“ kennzeichnen.
+2. **Demo-Beispielmaßnahmen:** Die Beispielantwort im Demo-Modus (`Varianz.DEMO_MASSNAHMEN` in `js/ki/ki-client.js`) nutzt Platzhalter-Varianten und ist im Ergebnis als Beispiel gekennzeichnet. Vor der Präsentation entscheiden, ob sie durch Ergebnisse aus dem Beispieldatensatz ersetzt wird.
 3. **Branche/Produktgruppe:** Der Prototyp bietet nur „Verpackungsindustrie“ an; eine dokumentierte Entscheidung zur Produktgruppe fehlt in [PROJEKTKONTEXT.md](../PROJEKTKONTEXT.md).
 4. **Internetrecherche:** Die Ideen „Mitbewerber abgleichen“ und „Innovationen suchen“ bräuchten ein Modell mit Websuche; sie sind vorgemerkt, aber im Demo-Modus nicht aktiv.
 5. **Schrift:** Die Schrift „Inter“ wird weiterhin von Google Fonts geladen; offline fällt die Seite auf eine Systemschrift zurück.
 
-**Erledigt am 30.11.2026:** Widerspruch beim Nachhaltigkeitsregler behoben; fehlende Textbausteine für Make or Buy, Make-to-stock und Marktpositionierung als Entwurf ergänzt; Magisches Dreieck in den Prompt eingebunden.
+**Erledigt am 30.11.2026:** Widerspruch beim Nachhaltigkeitsregler behoben; fehlende Textbausteine für Make or Buy, Make-to-stock und Marktpositionierung als Entwurf ergänzt; Magisches Dreieck in den Prompt eingebunden. ERP-Button als „geplant“ gekennzeichnet; er zeigt nur einen Hinweis und verändert keine Daten.

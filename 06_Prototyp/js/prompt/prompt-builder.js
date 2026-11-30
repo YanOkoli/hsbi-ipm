@@ -88,6 +88,7 @@ Varianz.promptBuilder = {
         if (P.entwurf) merkeEntwurf(P.titel);
 
         abschnitte.push('## Analyseaufträge\n' + B.analyseauftraege.map(function(a) { return '- ' + a; }).join('\n'));
+        abschnitte.push('## Antwortformat\n' + Varianz.antwortformat.beschreibungFuerPrompt());
 
         if (!state.daten.inhalt) {
             offenePunkte.push('Daten: keine Produktgruppen-Daten eingelesen (JSON-Schema noch nicht eingebunden).');

@@ -208,7 +208,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                     <!-- Button 1: ERP-System -->
                     <div class="flex flex-col">
-                        <button type="button" id="btn-erp" onclick="handleErpAction()" class="unity-btn active-btn w-full h-16">
+                        <button type="button" id="btn-erp" onclick="handleErpAction()" class="unity-btn w-full h-16">
                             <span class="icon-box">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -216,6 +216,7 @@
                             </span>
                             <span class="px-6 flex items-center justify-between w-full font-bold text-base sm:text-lg">
                                 <span>ERP-System</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider border border-slate-400 text-slate-500 px-2 py-0.5">geplant</span>
                             </span>
                         </button>
                     </div>
@@ -243,7 +244,7 @@
                             Ausgabefeld – Konsistenzprüfung
                         </span>
                         <div class="flex items-center gap-2">
-                            <button type="button" onclick="setValidationResult('inconsistent', 'Datensatz #142: Modul-ID 'M-409' ohne gültige Schnittstellenreferenz')" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#072140] hover:text-[#072140] transition-colors cursor-pointer">
+                            <button type="button" onclick="setValidationResult('inconsistent', 'Datensatz #142: Modul-ID &quot;M-409&quot; ohne gültige Schnittstellenreferenz')" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#072140] hover:text-[#072140] transition-colors cursor-pointer">
                                 Inkonsistent simulieren
                             </button>
                             <button type="button" onclick="setValidationResult('consistent')" class="px-3 py-1 text-xs font-semibold border border-[#0284C7] bg-white text-[#072140] hover:bg-[#F0F7FF] transition-colors cursor-pointer">
@@ -255,6 +256,14 @@
                     <div id="output-box" class="p-8 min-h-[116px] flex items-center">
                         <div id="output-idle" class="hidden text-slate-500 text-base">
                             Bitte wählen Sie „ERP-System“ oder laden Sie eine JSON-Datei zur Produktgruppe hoch.
+                        </div>
+                        <div id="output-info" class="hidden w-full border-l-4 border-slate-400 bg-white p-6 border border-slate-200">
+                            <p class="text-lg font-bold text-[#072140]">
+                                Die ERP-Anbindung ist geplant und im Prototyp noch nicht verfügbar.
+                            </p>
+                            <p class="text-sm text-slate-600 mt-1">
+                                Bitte laden Sie die Daten zur Produktgruppe als JSON-Datei hoch.
+                            </p>
                         </div>
                         <div id="output-inconsistent" class="hidden w-full border-l-4 border-red-700 bg-white p-6 border border-slate-200">
                             <p class="text-lg font-bold text-red-900">
@@ -617,13 +626,21 @@
                 </div>
 
                 <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
+                    <span class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-4">
+                        Ihre Eingaben
+                    </span>
+                    <dl id="eingaben-zusammenfassung" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm"></dl>
+                    <p id="pflicht-hinweis" class="hidden mt-5 border-l-4 border-red-700 bg-white p-4 text-sm font-semibold text-red-900"></p>
+                </div>
+
+                <div class="border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
                         <div class="md:col-span-6">
                             <label for="ergebnis-format-select" class="block text-xs font-bold uppercase tracking-wider text-[#072140] mb-3">
                                 Darstellungsformat des Ergebnisses
                             </label>
                             <div class="relative">
-                                <select id="ergebnis-format-select" onchange="updateSelectStyle(this)" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
+                                <select id="ergebnis-format-select" onchange="updateSelectStyle(this); handleFormatWechsel()" class="w-full h-14 px-5 pr-14 bg-white border border-[#072140] text-slate-400 font-normal text-base appearance-none cursor-pointer focus:outline-none focus:border-[#0284C7] focus:ring-1 focus:ring-[#0284C7]">
                                     <option value="" disabled selected hidden>auswählen</option>
                                     <option value="Ergebnismatrix">Ergebnismatrix</option>
                                     <option value="Bulletpoints">Bulletpoints</option>
@@ -649,10 +666,14 @@
                 </div>
 
                 <div id="ergebnis-loading-container" class="hidden border border-slate-300 bg-[#F4F8FB] p-6 sm:p-8">
-                    <div class="mb-3 flex items-center justify-between">
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
                         <span class="text-xs font-bold uppercase tracking-wider text-[#072140]">
                             Synthese-Ausgabe (<span id="selected-format-label" class="text-[#0284C7]">Ergebnismatrix</span>)
                         </span>
+                        <div id="ergebnis-export" class="hidden flex items-center gap-2">
+                            <button type="button" onclick="exportiereErgebnisJson()" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-[#072140] hover:border-[#0284C7] transition-colors cursor-pointer">JSON herunterladen</button>
+                            <button type="button" onclick="window.print()" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-[#072140] hover:border-[#0284C7] transition-colors cursor-pointer">Drucken</button>
+                        </div>
                     </div>
                     <div id="ergebnis-ausgabe-box" class="w-full min-h-[340px] bg-white border border-[#072140] flex items-center justify-center p-8">
                         <div id="ergebnis-spinner" class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-[#0284C7] animate-spin" role="status" aria-label="Lädt"></div>
@@ -679,6 +700,7 @@
     <script src="js/daten/schnittstelle.js"></script>
     <script src="js/prompt/prompt-bausteine.js"></script>
     <script src="js/prompt/prompt-builder.js"></script>
+    <script src="js/ki/antwortformat.js"></script>
     <script src="js/ki/ki-client.js"></script>
     <script src="js/ui/navigation.js"></script>
     <script src="js/ui/schritt1-daten.js"></script>

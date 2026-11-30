@@ -300,4 +300,9 @@ function initKontextEingaben() {
         el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', uebernehmen);
         uebernehmen();
     });
+
+    Varianz.PFLICHTFELDER.forEach(function(p) {
+        var label = document.querySelector('label[for="' + p.elementId + '"]');
+        if (label) label.appendChild(element('span', 'text-red-700 ml-1', '*'));
+    });
 }

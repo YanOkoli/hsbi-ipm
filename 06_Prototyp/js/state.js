@@ -32,8 +32,24 @@ Varianz.state = {
         zeit: 64
     },
     ergebnis: {
-        format: ''
+        format: '',
+        antwort: null,
+        prompt: null
     }
+};
+
+// Pflichtfelder für die Synthese: Zustandsfeld im Bereich `kontext`, Anzeigename und Eingabeelement.
+Varianz.PFLICHTFELDER = [
+    { feld: 'unternehmenstyp', label: 'Unternehmenstyp', elementId: 'unternehmenstyp-select' },
+    { feld: 'marktpositionierung', label: 'Marktpositionierung', elementId: 'marktpositionierung-select' },
+    { feld: 'branche', label: 'Branche', elementId: 'branche-select' },
+    { feld: 'produktgruppe', label: 'Produktgruppenbezeichnung', elementId: 'produktgruppe-input' }
+];
+
+Varianz.fehlendePflichtfelder = function() {
+    return Varianz.PFLICHTFELDER.filter(function(p) {
+        return String(Varianz.state.kontext[p.feld]).trim() === '';
+    });
 };
 
 Varianz.LEBENSZYKLUSPHASEN = ['gruendung', 'wachstum', 'reife', 'saettigung'];
