@@ -1,0 +1,25 @@
+# Prototyp vArIanz
+
+Weiterentwicklung des Klick-Prototyps aus `02_Planung/`. Plan, Entscheidungen und offene Punkte stehen in [../02_Planung/frontend_umsetzungsplan.md](../02_Planung/frontend_umsetzungsplan.md).
+
+## Starten
+
+`index.html` im Browser öffnen (Doppelklick genügt, kein Server und kein Build nötig).
+
+## Erweitern
+
+- Alle Eingaben stehen in `Varianz.state` (`js/state.js`). Neue Eingaben dort anlegen und im passenden `js/ui/schrittN-*.js` mit `Varianz.setze(...)` füllen.
+- Das JSON-Schema wird in `Varianz.daten.pruefe` (`js/daten/schnittstelle.js`) eingehängt.
+- Neue oder geänderte Textbausteine gehören in `js/prompt/prompt-bausteine.js`.
+- Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss dieselbe Antwortstruktur liefern.
+- Skripte werden klassisch (ohne ES-Module) geladen, damit die Seite auch per `file://` läuft. Die Reihenfolge in `index.html` ist relevant.
+
+## Fremdbibliotheken (`vendor/`)
+
+| Datei | Version | Lizenz | Quelle |
+| --- | --- | --- | --- |
+| `tailwindcss-play-3.4.17.js` | 3.4.17 | MIT | https://cdn.tailwindcss.com/3.4.17 |
+| `chart.umd.min.js` | 4.4.1 | MIT | https://cdn.jsdelivr.net/npm/chart.js@4.4.1 |
+| `chartjs-plugin-annotation.min.js` | 3.0.1 | MIT | https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1 |
+
+Die Tailwind-Play-Variante erzeugt das CSS im Browser und meldet in der Konsole einen Hinweis „should not be used in production“. Für eine Demo ist das unkritisch.

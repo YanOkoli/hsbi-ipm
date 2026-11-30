@@ -1,0 +1,212 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FFFFFF;
+    color: #072140;
+    margin: 0;
+}
+
+/* Wortmarke Akzent-Farbverlauf (nur für A und I) */
+.logo-char-accent {
+    background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #0284C7;
+}
+
+/* Prozesspfeil-Navigation im Corporate-Design */
+.process-step-group {
+    cursor: pointer;
+}
+.process-step-group .step-poly {
+    fill: #FFFFFF;
+    stroke: #CBD5E1;
+    stroke-width: 1.5;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+}
+.process-step-group:hover:not(.disabled-step):not(.active-step) .step-poly {
+    fill: #F0F9FF;
+    stroke: #0284C7;
+}
+.process-step-group .step-badge-bg {
+    fill: #E2E8F0;
+    transition: fill 0.2s ease;
+}
+.process-step-group .step-badge-txt {
+    fill: #072140;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    transition: fill 0.2s ease;
+}
+.process-step-group .step-label {
+    fill: #072140;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: fill 0.2s ease;
+}
+.process-step-group.active-step .step-poly {
+    fill: #072140;
+    stroke: #072140;
+}
+.process-step-group.active-step .step-badge-bg {
+    fill: #0284C7;
+}
+.process-step-group.active-step .step-badge-txt {
+    fill: #FFFFFF;
+}
+.process-step-group.active-step .step-label {
+    fill: #FFFFFF;
+}
+.process-step-group.disabled-step {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Scharfkantige Corporate Buttons im UNITY-Referenzstil */
+.unity-btn {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #072140;
+    background-color: #FFFFFF;
+    color: #072140;
+    transition: all 0.2s ease;
+    text-align: left;
+    cursor: pointer;
+}
+.unity-btn .icon-box {
+    width: 3.75rem;
+    background-color: #072140;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+.unity-btn:hover, .unity-btn.active-btn {
+    border-color: #0284C7;
+    background-color: #F4F8FB;
+}
+.unity-btn:hover .icon-box, .unity-btn.active-btn .icon-box {
+    background-color: #0284C7;
+}
+
+/* Navigation Step Buttons (Zurück / Weiter) */
+.nav-step-btn {
+    display: inline-flex;
+    align-items: stretch;
+    height: 3.25rem;
+    border: 1.5px solid #072140;
+    background-color: #FFFFFF;
+    color: #072140;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.nav-step-btn .nav-icon-box {
+    width: 3.25rem;
+    background-color: #F4F8FB;
+    color: #072140;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+.nav-step-btn:hover:not(:disabled) {
+    border-color: #0284C7;
+    background-color: #F4F8FB;
+}
+.nav-step-btn:hover:not(:disabled) .nav-icon-box {
+    background-color: #0284C7;
+    color: #FFFFFF;
+}
+.nav-step-btn.primary-action {
+    border-color: #0284C7;
+    background-color: #072140;
+    color: #FFFFFF;
+}
+.nav-step-btn.primary-action .nav-icon-box {
+    background-color: #0284C7;
+    color: #FFFFFF;
+}
+.nav-step-btn.primary-action:hover:not(:disabled) {
+    background-color: #0284C7;
+}
+.nav-step-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* X-Achsen-Buttons für Produktsituation */
+.xaxis-phase-btn {
+    border: 1.5px solid #CBD5E1;
+    background-color: #F4F8FB;
+    color: #072140;
+    transition: all 0.2s ease;
+}
+.xaxis-phase-btn:hover {
+    border-color: #0284C7;
+    background-color: #E0F2FE;
+}
+.xaxis-phase-btn.active {
+    border-color: #072140;
+    background-color: #072140;
+    color: #FFFFFF;
+}
+
+/* Strategie-Buttons bei Auftragsabwicklungsstrategie */
+.strategy-type-btn {
+    border: 1.5px solid #CBD5E1;
+    background-color: #FFFFFF;
+    color: #072140;
+    transition: all 0.2s ease;
+}
+.strategy-type-btn.active {
+    border-color: #072140;
+    background-color: #072140;
+    color: #FFFFFF;
+}
+
+/* Scharfkantige 5-Stufen-Schieberegler */
+input[type=range].corp-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+}
+input[type=range].corp-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    cursor: pointer;
+    background: #CBD5E1;
+    border: 1px solid #94A3B8;
+}
+input[type=range].corp-range::-webkit-slider-thumb {
+    height: 22px;
+    width: 16px;
+    background: #0284C7;
+    border: 2px solid #072140;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -8px;
+}
+.preset-btn.active-preset {
+    border-color: #072140 !important;
+    background-color: #E0F2FE !important;
+}
+.svg-transition {
+    transition: all 0.25s ease;
+}
+
+/* Dropdown-Optionen immer in Schwarz darstellen, Platzhalter in Grau */
+select option {
+    color: #000000;
+    background-color: #FFFFFF;
+    font-weight: 600;
+}
+select option[value=""] {
+    color: #94A3B8;
+    font-weight: 400;
+}
