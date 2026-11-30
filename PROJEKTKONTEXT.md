@@ -34,6 +34,8 @@ Termine nach dem Standdatum sind Plantermine und sollten bei jeder Aktualisierun
 
 **Ergänzung 01.12.2026 (Daten):** Das Teilprojekt Daten legt das Datenpaket v1.0 in `05_Daten/` ab: JSON Schema, Beispielpaket mit Testwerten (als SYNTHETIC gekennzeichnet), ein absichtlich fehlerhaftes Beispiel sowie die Prüfung als JavaScript und Python. Seit 01.12.2026 liegt dort auch das Kartonagen-Datenpaket mit 18 Varianten (Daten und Annahmen: Jonas, geprüft am 01.12.2026; Termin war 04.12.2026). Ablage im Repo abgestimmt mit der Projektleitung am 30.11.2026.
 
+**Ergänzung 30.11.2026 (Prototyp), aktualisiert beim Rebase am 04.12.2026:** Ein Klick-Prototyp der Oberfläche („vArIanz“) und Textbausteine für den KI-Prompt liegen in `02_Planung/`. Die Projektleitung hat entschieden, das Frontend als einfaches HTML/CSS/JavaScript ohne Build-Schritt weiterzuentwickeln und die KI zunächst nur im Demo-Modus ohne Modellaufruf anzubinden. Das Grundgerüst liegt in `06_Prototyp/`. Das JSON-Schema liegt inzwischen in `05_Daten/`. Plan und offene Punkte: [02_Planung/frontend_umsetzungsplan.md](02_Planung/frontend_umsetzungsplan.md). Die Branchenauswahl „Verpackungsindustrie“ im Prototyp ist keine dokumentierte Entscheidung zur Produktgruppe.
+
 ## Was ist offen?
 
 Diese Punkte müssen vor einer belastbaren Agenten- oder Bewertungslogik geklärt werden:
@@ -87,6 +89,10 @@ Im KW45-Bericht stehen vorläufige Aufgaben für einzelne nächste Schritte: Yan
 | [02_Planung/roadmap_und_meilensteine.md](02_Planung/roadmap_und_meilensteine.md) | Projektphasen, geplante Meilensteine und Vorschlag für vier Teilprojekte. Planungsdokument, kein Nachweis erledigter Arbeit. |
 | [02_Planung/projektstrukturplan_entwurf.md](02_Planung/projektstrukturplan_entwurf.md) | PSP-Entwurf mit Arbeitspaketen, Ergebnissen, vorläufiger Sieben-Personen-Verteilung und grober Terminzuordnung. |
 | [05_Daten/README.md](05_Daten/README.md) | Datenpaket v1.0 für den Prototyp: Schema, Beispielpaket, Fehlerbeispiel, Prüfung (JS/Python) mit Anleitung. |
+| [02_Planung/varianz_intelligentes_varianzmanagement-v3.html](02_Planung/varianz_intelligentes_varianzmanagement-v3.html) | Klick-Prototyp der Oberfläche mit fünf Schritten (Daten, Kontext, Strategien, Projektmanagement, Ergebnis), ohne Logik. Historischer Stand; weiterentwickelt wird in `06_Prototyp/`. |
+| [02_Planung/Infos für Prompt.txt](<02_Planung/Infos für Prompt.txt>) | Textbausteine für den KI-Prompt (Lebenszyklus, Unternehmenstyp, Auftragsabwicklung, Reglerstufen, Analyseideen). Teilweise lückenhaft; Zitate vor Verwendung in der Hausarbeit prüfen. |
+| [02_Planung/frontend_umsetzungsplan.md](02_Planung/frontend_umsetzungsplan.md) | Umsetzungsplan für den Prototyp mit Entscheidungen vom 30.11.2026, Phasen und offenen Punkten. |
+| [06_Prototyp/](06_Prototyp/) | Weiterentwickelter Prototyp (HTML/CSS/JS ohne Build, KI im Demo-Modus). |
 | [02_Planung/todos_2026-10-30.md](02_Planung/todos_2026-10-30.md) | Frühe, teilweise unsortierte To-dos und methodische Ideen. |
 | [02_Planung/todos_2026-11-06.md](02_Planung/todos_2026-11-06.md) | Ursprüngliche Datei war leer; enthält derzeit keine Aufgaben oder Beschlüsse. |
 | [04_Statusberichte/kw45.md](04_Statusberichte/kw45.md) | Wochenbericht 27.10.–05.11.2026 mit Status, vorläufigen Zuständigkeiten und nächsten Schritten. Aktuellste dokumentierte Statusquelle im Bestand. |
