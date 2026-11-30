@@ -24,6 +24,7 @@ function goToSection(stepNumber) {
             var val = Varianz.state.kontext.produktgruppe.trim();
             pgTarget.textContent = val !== '' ? val : 'Ihre Produktgruppe';
         }
+        zeigeEingabenZusammenfassung();
     }
 
     for (var i = 1; i <= 5; i++) {

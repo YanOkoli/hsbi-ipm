@@ -1,21 +1,10 @@
-// Die ERP-Anbindung ist laut Pflichtenheft nicht im Umfang; der Button simuliert
-// weiterhin abwechselnd ein konsistentes und ein inkonsistentes Ergebnis.
-var erpToggleConsistent = false;
-
+// Die ERP-Anbindung ist laut Pflichtenheft nicht im Umfang; der Button zeigt nur einen
+// Hinweis und ändert weder Daten noch Prüfstatus.
 function handleErpAction() {
-    document.getElementById('btn-erp').classList.add('active-btn');
-    document.getElementById('btn-json').classList.remove('active-btn');
-
-    Varianz.setze('daten', 'quelle', 'erp');
-    Varianz.setze('daten', 'dateiname', null);
-    Varianz.setze('daten', 'inhalt', null);
-
-    if (erpToggleConsistent) {
-        setValidationResult('consistent');
-    } else {
-        setValidationResult('inconsistent', "ERP-Stammsatz PG-402 / Attribut 'Spannung_800V' (Regelkonflikt #R-109)");
-    }
-    erpToggleConsistent = !erpToggleConsistent;
+    ['output-idle', 'output-inconsistent', 'output-consistent'].forEach(function(id) {
+        document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById('output-info').classList.remove('hidden');
 }
 
 function handleFileSelect(event) {
@@ -48,6 +37,7 @@ function setValidationResult(status, locationText) {
     var errorLocationEl = document.getElementById('error-location');
 
     idleEl.classList.add('hidden');
+    document.getElementById('output-info').classList.add('hidden');
 
     if (status === 'inconsistent') {
         Varianz.setze('daten', 'konsistent', false);
