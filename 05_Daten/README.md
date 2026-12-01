@@ -2,19 +2,24 @@
 
 Teilprojekt Daten (Yu Zhaoze, Jonas Flütebonies). Stand 01.12.2026.
 
+**Für den Prototyp: `datenpaket_kartonagen.json` verwenden.** Das Beispielpaket ist nur zum Testen.
+
 Das Datenpaket ist die Schnittstelle zwischen Daten und Prototyp: eine JSON-Datei pro Unternehmen bzw. Produktgruppe. Der Prototyp liest sie in Schritt 1 „Daten“ ein und prüft sie.
 
 ## Dateien
 
 | Datei | Inhalt |
 | --- | --- |
+| **`datenpaket_kartonagen.json`** | **Kartonagen-Datenpaket**: 18 Varianten (K01–K15 nach RAJA-Katalog, K16–K18 synthetische Sonderfälle), 75 Kunden, 2600 Aufträge; Annahmen von Jonas. Besteht die Prüfung ohne Fehler. |
+| `QUELLEN_KARTONAGEN.pdf` / `.md` | Quellen und Annahmen: woher jede Zahl kommt (RAJA-Links Q01–Q18, Modellannahmen mit Begründung) |
+| `VARIANTEN_VORLAGE_v0.4.xlsx` | Ausgefüllte Excel-Vorlage von Jonas – Quelle des Kartonagen-Pakets |
 | `datenpaket_v1.schema.json` | Datenvertrag (JSON Schema, Draft 2020-12): Blöcke, Felder, Pflichtfelder, erlaubte Werte |
 | `datenpaket_beispiel.json` | Vollständiges Beispielpaket mit **Testwerten** (14 technische Testvarianten, als `SYNTHETIC` gekennzeichnet). Die Struktur ist endgültig. |
 | `datenpaket_fehlerbeispiel.json` | Dasselbe Paket mit drei absichtlichen Fehlern – zum Testen der Prüfung bzw. des Buttons |
 | `pruefe_datenpaket.js` | Prüfung als JavaScript, ohne Bibliotheken – für das Frontend ohne Backend |
 | `pruefe_json.py` | Dieselbe Prüfung in Python (für ein späteres Backend oder die Kommandozeile) |
 
-Die echten Kartonagen-Daten (18 Varianten nach RAJA-Katalog mit dokumentierten Annahmen, von Jonas) folgen bis 04.12.2026 als eigene Datei in diesem Ordner, zusammen mit einer Quellenübersicht.
+Hinweis: Auch das Kartonagen-Paket ist als `SYNTHETIC` gekennzeichnet, weil Absatz, Kunden, Marge und Kosten Modellannahmen sind. Kosten, Stückliste und Arbeitsplan werden nach festen Regeln aus den Varianten abgeleitet; `wettbewerb` und `kundenanforderungen` enthalten nur Platzhalter.
 
 ## Blöcke
 
@@ -54,6 +59,7 @@ const ergebnis = Datenpruefung.pruefe(daten, schema);   // daten = Objekt oder J
 Kommandozeile:
 
 ```
+node pruefe_datenpaket.js datenpaket_kartonagen.json      -> OK, Exit-Code 0
 node pruefe_datenpaket.js datenpaket_beispiel.json        -> OK, Exit-Code 0
 node pruefe_datenpaket.js datenpaket_fehlerbeispiel.json  -> 3 Fehler, Exit-Code 1
 python pruefe_json.py datenpaket_beispiel.json            (braucht: pip install "jsonschema>=4")

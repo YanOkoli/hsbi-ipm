@@ -32,7 +32,7 @@ Stand 05.11.2026: Die Aufgabenstellung wurde besprochen, ein erster Fragenkatalo
 
 Termine nach dem Standdatum sind Plantermine und sollten bei jeder Aktualisierung geprüft werden. Der Termin 16.01.2026 aus der fremden Beispielarbeit gehört nicht zu diesem Projekt.
 
-**Ergänzung 01.12.2026 (Daten):** Das Teilprojekt Daten legt das Datenpaket v1.0 in `05_Daten/` ab: JSON Schema, Beispielpaket mit Testwerten (als SYNTHETIC gekennzeichnet), ein absichtlich fehlerhaftes Beispiel sowie die Prüfung als JavaScript und Python. Die Kartonagen-Daten mit 18 Varianten folgen bis 04.12.2026 (Termin bestätigt von der Projektleitung am 26.11.2026). Ablage im Repo abgestimmt mit der Projektleitung am 30.11.2026.
+**Ergänzung 01.12.2026 (Daten):** Das Teilprojekt Daten legt das Datenpaket v1.0 in `05_Daten/` ab: JSON Schema, Beispielpaket mit Testwerten (als SYNTHETIC gekennzeichnet), ein absichtlich fehlerhaftes Beispiel sowie die Prüfung als JavaScript und Python. Seit 01.12.2026 liegt dort auch das Kartonagen-Datenpaket mit 18 Varianten (Daten und Annahmen: Jonas, geprüft am 01.12.2026; Termin war 04.12.2026). Ablage im Repo abgestimmt mit der Projektleitung am 30.11.2026.
 
 ## Was ist offen?
 
