@@ -32,6 +32,8 @@ Stand 05.11.2026: Die Aufgabenstellung wurde besprochen, ein erster Fragenkatalo
 
 Termine nach dem Standdatum sind Plantermine und sollten bei jeder Aktualisierung geprüft werden. Der Termin 16.01.2026 aus der fremden Beispielarbeit gehört nicht zu diesem Projekt.
 
+**Ergänzung 01.12.2026 (Daten):** Das Teilprojekt Daten legt das Datenpaket v1.0 in `05_Daten/` ab: JSON Schema, Beispielpaket mit Testwerten (als SYNTHETIC gekennzeichnet), ein absichtlich fehlerhaftes Beispiel sowie die Prüfung als JavaScript und Python. Die Kartonagen-Daten mit 18 Varianten folgen bis 04.12.2026 (Termin bestätigt von der Projektleitung am 26.11.2026). Ablage im Repo abgestimmt mit der Projektleitung am 30.11.2026.
+
 ## Was ist offen?
 
 Diese Punkte müssen vor einer belastbaren Agenten- oder Bewertungslogik geklärt werden:
@@ -84,6 +86,7 @@ Im KW45-Bericht stehen vorläufige Aufgaben für einzelne nächste Schritte: Yan
 | [01_Projektgrundlagen/entwurf_pflichtenheft_ki_variantenmanagement.md](01_Projektgrundlagen/entwurf_pflichtenheft_ki_variantenmanagement.md) | Diskussionsentwurf mit Wrapper-Ansatz, Anforderungen und offenen Punkten für das Betreuergespräch; noch nicht abgestimmt. |
 | [02_Planung/roadmap_und_meilensteine.md](02_Planung/roadmap_und_meilensteine.md) | Projektphasen, geplante Meilensteine und Vorschlag für vier Teilprojekte. Planungsdokument, kein Nachweis erledigter Arbeit. |
 | [02_Planung/projektstrukturplan_entwurf.md](02_Planung/projektstrukturplan_entwurf.md) | PSP-Entwurf mit Arbeitspaketen, Ergebnissen, vorläufiger Sieben-Personen-Verteilung und grober Terminzuordnung. |
+| [05_Daten/README.md](05_Daten/README.md) | Datenpaket v1.0 für den Prototyp: Schema, Beispielpaket, Fehlerbeispiel, Prüfung (JS/Python) mit Anleitung. |
 | [02_Planung/todos_2026-10-30.md](02_Planung/todos_2026-10-30.md) | Frühe, teilweise unsortierte To-dos und methodische Ideen. |
 | [02_Planung/todos_2026-11-06.md](02_Planung/todos_2026-11-06.md) | Ursprüngliche Datei war leer; enthält derzeit keine Aufgaben oder Beschlüsse. |
 | [04_Statusberichte/kw45.md](04_Statusberichte/kw45.md) | Wochenbericht 27.10.–05.11.2026 mit Status, vorläufigen Zuständigkeiten und nächsten Schritten. Aktuellste dokumentierte Statusquelle im Bestand. |
