@@ -14,6 +14,7 @@
 | 30.11.2026 | Nachhaltigkeitsregler: Beschriftung gedreht auf 1 = vernachlässigbar, 5 = relevant, passend zu den Textbausteinen. | Projektleitung (Yannick O.) |
 | 30.11.2026 | Magisches Dreieck beschreibt die Ziele für die **Umsetzung** der empfohlenen Portfolioänderung (Qualität/Vollständigkeit, Umsetzungskosten, Umsetzungsdauer); Achsen ab 70 % = hoch, ab 40 % = mittel. | Projektleitung (Yannick O.), Texte als Entwurf |
 | 04.12.2026 | Das Schema liegt seit 01.12.2026 in `05_Daten/`. Für den Prototyp wird `datenpaket_kartonagen.json` verwendet; geprüft wird mit `pruefe_datenpaket.js` ohne Backend. | Teilprojekt Daten (PR #1, [05_Daten/README.md](../05_Daten/README.md)) |
+| 04.12.2026 | OpenRouter über lokales Backend (`POST /api/synthesize`) angebunden; API-Schlüssel serverseitig aus `.env`, Antwortprüfung aktiv, Demo-Modus bleibt als Alternative. | Projektumsetzung (Linus D.) |
 
 ## Zielbild
 
@@ -78,3 +79,4 @@ Punkt 1 zeigt der Prototyp zusätzlich unter „Annahmen und offene Punkte“ an
 **Erledigt am 30.11.2026:** Widerspruch beim Nachhaltigkeitsregler behoben; fehlende Textbausteine für Make or Buy, Make-to-stock und Marktpositionierung als Entwurf ergänzt; Magisches Dreieck in den Prompt eingebunden. ERP-Button als „geplant“ gekennzeichnet; er zeigt nur einen Hinweis und verändert keine Daten.
 
 **Erledigt am 04.12.2026:** Datenpakete werden mit der Prüfung des Teilprojekts Daten eingelesen (Fehlerliste bzw. Datenübersicht, Simulationsknöpfe entfernt). Kennzahlen werden im Code berechnet, im Ergebnis als Tabelle gezeigt und mit Rechenannahmen und Datenlücken an den Prompt übergeben. Die Demo-Antwort ist datenbasiert.
+

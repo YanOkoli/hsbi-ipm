@@ -200,11 +200,27 @@ Varianz.demoRegeln = {
 };
 
 Varianz.kiClient = {
-    modus: 'demo',
+    modus: 'live',
 
     synthetisiere: function(promptPaket, state) {
-        return new Promise(function(resolve) {
-            setTimeout(function() { resolve(Varianz.kiClient.demoAntwort(promptPaket, state)); }, 600);
+        if (Varianz.kiClient.modus === 'demo') {
+            return new Promise(function(resolve) {
+                setTimeout(function() { resolve(Varianz.kiClient.demoAntwort(promptPaket, state)); }, 600);
+            });
+        }
+
+        var variantenIds = state.daten.kennzahlen
+            ? state.daten.kennzahlen.varianten.map(function(v) { return v.variante; })
+            : [];
+        return fetch('/api/synthesize', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: promptPaket.prompt, variantenIds: variantenIds })
+        }).then(function(response) {
+            return response.json().catch(function() { return {}; }).then(function(body) {
+                if (!response.ok) throw new Error(body.fehler || 'Die KI-Anfrage ist fehlgeschlagen.');
+                return body;
+            });
         });
     },
 

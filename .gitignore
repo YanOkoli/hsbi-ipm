@@ -1,0 +1,4 @@
+# Lokale Zugangsdaten und Laufzeitdateien
+.env
+.env.*
+!.env.example

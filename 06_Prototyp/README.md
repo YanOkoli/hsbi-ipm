@@ -34,3 +34,11 @@ Die Tests laden die Browser-Skripte in Node (Node 18 oder neuer, keine Abhängig
 | `chartjs-plugin-annotation.min.js` | 3.0.1 | MIT | https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1 |
 
 Die Tailwind-Play-Variante erzeugt das CSS im Browser und meldet in der Konsole einen Hinweis „should not be used in production“. Für eine Demo ist das unkritisch.
+
+## Ergänzung 04.12.2026: OpenRouter lokal testen
+
+Die ursprüngliche Startanleitung oben bleibt für den Demo-Modus gültig. Für den Live-Aufruf im Repository-Ordner `.env.example` nach `.env` kopieren, `OPENROUTER_API_KEY` und `OPENROUTER_MODEL` eintragen und aus dem Repository-Stamm mit Node.js 18 oder neuer `node 06_Prototyp/server.js` starten. Danach `http://127.0.0.1:3000/` öffnen. `.env` wird nicht an den Browser ausgeliefert und ist in `.gitignore` ausgeschlossen; nur die Vorlage mit Platzhaltern ist zum Einchecken vorgesehen.
+
+Der lokale Endpunkt `POST /api/synthesize` prüft die Modellantwort und Varianten-IDs. Bei fehlender Konfiguration wird ein Fehler angezeigt; für den Demo-Modus kann `Varianz.kiClient.modus` in `js/ki/ki-client.js` auf `'demo'` gesetzt werden. Die automatisierten Tests prüfen den Endpunkt mit einem simulierten OpenRouter-Aufruf, nicht mit echten Zugangsdaten.
+
+**Datenschutz:** Der vollständige Prompt einschließlich der enthaltenen Kennzahlen wird an OpenRouter übermittelt. Bis zur Klärung von Datenschutz und Freigabe ausschließlich synthetische oder ausdrücklich freigegebene Daten verwenden.

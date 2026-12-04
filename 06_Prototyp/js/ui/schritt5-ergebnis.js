@@ -94,9 +94,15 @@ function triggerErgebnisSynthese() {
         Varianz.setze('ergebnis', 'antwort', antwort);
         Varianz.setze('ergebnis', 'prompt', promptPaket.prompt);
         zeigeErgebnis();
-        spinner.classList.add('hidden');
         ausgabe.classList.remove('hidden');
         exportLeiste.classList.remove('hidden');
+    }).catch(function(fehler) {
+        ausgabe.replaceChildren();
+        ausgabe.appendChild(element('p', 'border-l-4 border-red-700 bg-white p-4 font-semibold text-red-900',
+            'Die KI-Anfrage ist fehlgeschlagen: ' + fehler.message));
+        ausgabe.classList.remove('hidden');
+    }).finally(function() {
+        spinner.classList.add('hidden');
     });
 }
 
