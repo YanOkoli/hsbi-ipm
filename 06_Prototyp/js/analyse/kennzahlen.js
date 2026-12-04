@@ -129,7 +129,7 @@ Varianz.kennzahlen = {
         }
         annahmen.push('ABC-Klassen nach kumuliertem Anteil an Umsatz bzw. DB I: A bis 80 %, B bis 95 %, C Rest.');
         annahmen.push('Ersatzkandidat einer Variante ist eine Standardvariante mit mindestens gleichen Innenmaßen, gleichem FEFCO-Typ und Druck sowie mindestens gleich fester Welle (Rang E < B < C < EB < BC); ob Kunden tatsächlich ausweichen, ist fachlich zu prüfen.');
-        annahmen.push('Ersparnis eines Ersatzes bei unverändertem Verkaufspreis: Komplexitäts- und Lagerkosten der ersetzten Variante abzüglich der Mehrkosten der Ersatzvariante (Material und Fertigung) für deren Absatz. Rüstkosten bleiben unverändert, weil die Aufträge weiter gefertigt werden.');
+        annahmen.push('Ersparnis eines Ersatzes bei unverändertem Verkaufspreis: Komplexitäts- und Lagerkosten der ersetzten Variante abzüglich der Mehrkosten der Ersatzvariante (Material und Fertigung) für den Absatz der ersetzten Variante. Rüstkosten bleiben unverändert, weil die Aufträge weiter gefertigt werden.');
         annahmen.push('Die Blöcke kundenanforderungen und wettbewerb fließen noch nicht in die Bewertung ein.');
 
         // Fehlende Grundlagen

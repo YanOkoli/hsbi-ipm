@@ -87,6 +87,9 @@ Varianz.promptBuilder = {
         abschnitte.push('## ' + P.titel + '\n' + pmZeilen.join('\n'));
         if (P.entwurf) merkeEntwurf(P.titel);
 
+        if (state.daten.inhalt && state.daten.kennzahlen) {
+            abschnitte.push(Varianz.promptBuilder.datenAbschnitt(state.daten.inhalt, state.daten.kennzahlen));
+        }
         abschnitte.push('## Analyseaufträge\n' + B.analyseauftraege.map(function(a) { return '- ' + a; }).join('\n'));
         abschnitte.push('## Antwortformat\n' + Varianz.antwortformat.beschreibungFuerPrompt());
 
@@ -101,5 +104,60 @@ Varianz.promptBuilder = {
             prompt: abschnitte.join('\n\n'),
             offenePunkte: offenePunkte
         };
+    },
+
+    // Zahlen ohne Tausendertrennzeichen, damit „2.617“ nicht als Dezimalzahl gelesen wird.
+    zahl: function(wert, stellen) {
+        if (wert === null || wert === undefined) return '–';
+        return wert.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen, useGrouping: false });
+    },
+
+    datenAbschnitt: function(inhalt, kz) {
+        var z = Varianz.promptBuilder.zahl;
+        var meta = inhalt.meta || {};
+        var u = inhalt.unternehmen || {};
+        var p = kz.portfolio;
+        var zeilen = [
+            '## Daten und Kennzahlen (im Code berechnet)',
+            'Datenpaket: ' + (u.Name || 'unbenannt') + (u.Branche ? ' (' + u.Branche + ')' : '') +
+                ', Kennzeichnung ' + (meta.kennzeichnung || 'unbekannt') + (meta.erzeugt_am ? ', erzeugt am ' + meta.erzeugt_am : '') + '.',
+            'Verwende ausschließlich diese Werte und Varianten-IDs. Rechne sie nicht neu und schätze keine fehlenden Werte; fehlende Werte sind mit „–“ markiert. ' +
+                'Geldwerte in Tsd. EUR pro Jahr. Für „viel Kapazität, wenig Gewinn“ nutze DB I je Fertigungsstunde; Kapazitätsgrenzen sind nicht bekannt.',
+            '',
+            'Portfolio: ' + p.anzahlVarianten + ' Varianten, Umsatz ' + z(p.umsatzTEUR, 1) + ', DB I ' + z(p.db1TEUR, 1) + ', DB II ' + z(p.db2TEUR, 1) +
+                ', ABC nach Umsatz A/B/C = ' + p.abcUmsatz.A + '/' + p.abcUmsatz.B + '/' + p.abcUmsatz.C + ', ' + p.formate.anzahlFormate +
+                ' Formate, Wellenarten ' + p.formate.wellenarten.join(', ') + '.'
+        ];
+        if (p.gleichteile) {
+            zeilen.push('Stückliste: Gleichteilequote ' + z(p.gleichteile.gleichteilquotePct, 0) + ' % bei ' + p.gleichteile.komponenten + ' Komponenten; Einzelteile: ' +
+                (p.gleichteile.einzelteile.map(function(e) { return e.komponente + ' (' + e.bezeichnung + ') nur in ' + e.variante; }).join(', ') || 'keine') + '.');
+        }
+        if (p.formate.gleicheInnenmasse.length > 0) {
+            zeilen.push('Gleiche Innenmaße mit unterschiedlicher Ausführung: ' + p.formate.gleicheInnenmasse.map(function(f) { return f.format + ' (' + f.varianten.join(', ') + ')'; }).join('; ') + '.');
+        }
+        if (p.arbeitsplaetze.length > 0) {
+            zeilen.push('Zeitbedarf je Arbeitsplatz in Stunden pro Jahr: ' + p.arbeitsplaetze.map(function(a) { return a.arbeitsplatz + ' ' + z(a.stunden, 0); }).join(', ') + '.');
+        }
+
+        zeilen.push('', '| Variante | Status | Format | Umsatz | ABC Umsatz | ABC DB I | Marge % | DB I | DB II | Std./Jahr | DB I je Std. (EUR) | Kunden | Hauptkunde % | Schlüsselkunden (Anzahl) | Variantenbildung | Ersatzkandidaten (Mehrvolumen, Ersparnis) |',
+            '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+        kz.varianten.forEach(function(v) {
+            var f = v.format;
+            zeilen.push('| ' + [
+                v.variante, v.status, f ? f.laenge + 'x' + f.breite + 'x' + f.hoehe + ' ' + (f.welle || '') : '–',
+                z(v.umsatzTEUR, 1), v.abcUmsatz, v.abcDb, z(v.margePct, 1), z(v.db1TEUR, 1), z(v.db2TEUR, 1),
+                z(v.stunden, 0), z(v.db1JeStundeEUR, 0), z(v.kunden, 0), z(v.hauptkundeAnteilPct, 0),
+                v.schluesselkunden.length, v.variantenbildung || '–',
+                v.ersatz.slice(0, 2).map(function(e) { return e.variante + ' (+' + z(e.mehrvolumenPct, 0) + ' %, ' + z(e.ersparnisTEUR, 1) + ')'; }).join('; ') || '–'
+            ].join(' | ') + ' |');
+        });
+
+        zeilen.push('', 'Rechenannahmen:');
+        kz.annahmen.forEach(function(a) { zeilen.push('- ' + a); });
+        if (kz.datenluecken.length > 0) {
+            zeilen.push('', 'Datenlücken:');
+            kz.datenluecken.forEach(function(d) { zeilen.push('- ' + d); });
+        }
+        return zeilen.join('\n');
     }
 };
