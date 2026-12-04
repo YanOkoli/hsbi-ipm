@@ -4,12 +4,20 @@ Weiterentwicklung des Klick-Prototyps aus `02_Planung/`. Plan, Entscheidungen un
 
 ## Starten
 
-`index.html` im Browser öffnen (Doppelklick genügt, kein Server und kein Build nötig).
+`index.html` im Browser öffnen (Doppelklick genügt, kein Server und kein Build nötig). In Schritt 1 das Datenpaket `05_Daten/datenpaket_kartonagen.json` hochladen. Der Prototyp lädt die Prüfung aus `../05_Daten/` und muss deshalb im Repository neben diesem Ordner liegen.
+
+## Tests
+
+```
+node --test "06_Prototyp/tests/*.test.js"
+```
+
+Die Tests laden die Browser-Skripte in Node (Node 18 oder neuer, keine Abhängigkeiten) und prüfen die Logik ohne Oberfläche.
 
 ## Erweitern
 
 - Alle Eingaben stehen in `Varianz.state` (`js/state.js`). Neue Eingaben dort anlegen und im passenden `js/ui/schrittN-*.js` mit `Varianz.setze(...)` füllen.
-- Das JSON-Schema wird in `Varianz.daten.pruefe` (`js/daten/schnittstelle.js`) eingehängt.
+- Datenpakete prüft `Varianz.daten.pruefe` (`js/daten/schnittstelle.js`) mit `05_Daten/pruefe_datenpaket.js`. Das Schema liegt als Kopie in `js/daten/datenpaket-schema.js`, weil unter `file://` kein `fetch()` möglich ist. Nach einer Schemaänderung neu erzeugen: `node 06_Prototyp/werkzeuge/schema-uebernehmen.js` (ein Test meldet Abweichungen).
 - Neue oder geänderte Textbausteine gehören in `js/prompt/prompt-bausteine.js`.
 - Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss das Antwortformat aus `js/ki/antwortformat.js` liefern; die Darstellung prüft Antworten mit `Varianz.antwortformat.pruefe`.
 - Pflichtfelder für die Synthese stehen in `Varianz.PFLICHTFELDER` (`js/state.js`).

@@ -7,9 +7,10 @@ Varianz.state = {
     daten: {
         quelle: null,          // 'erp' | 'json'
         dateiname: null,
-        inhalt: null,          // eingelesenes JSON
-        konsistent: true,
-        fehlerstelle: null
+        inhalt: null,          // eingelesenes und geprüftes Datenpaket
+        konsistent: true,      // false sperrt die Schritte 2–5 bis zu einem fehlerfreien Upload
+        fehler: [],
+        hinweise: []
     },
     kontext: {
         unternehmenstyp: '',

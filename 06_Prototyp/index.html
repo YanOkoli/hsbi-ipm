@@ -243,19 +243,12 @@
                         <span class="text-xs font-bold uppercase tracking-wider text-[#072140]">
                             Ausgabefeld – Konsistenzprüfung
                         </span>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="setValidationResult('inconsistent', 'Datensatz #142: Modul-ID &quot;M-409&quot; ohne gültige Schnittstellenreferenz')" class="px-3 py-1 text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-[#072140] hover:text-[#072140] transition-colors cursor-pointer">
-                                Inkonsistent simulieren
-                            </button>
-                            <button type="button" onclick="setValidationResult('consistent')" class="px-3 py-1 text-xs font-semibold border border-[#0284C7] bg-white text-[#072140] hover:bg-[#F0F7FF] transition-colors cursor-pointer">
-                                Konsistent simulieren
-                            </button>
-                        </div>
+                        <span class="text-xs text-slate-500">Prüfung nach Datenpaket-Schema v1.0</span>
                     </div>
 
                     <div id="output-box" class="p-8 min-h-[116px] flex items-center">
-                        <div id="output-idle" class="hidden text-slate-500 text-base">
-                            Bitte wählen Sie „ERP-System“ oder laden Sie eine JSON-Datei zur Produktgruppe hoch.
+                        <div id="output-idle" class="text-slate-500 text-base">
+                            Bitte laden Sie ein Datenpaket zur Produktgruppe als JSON-Datei hoch (z. B. 05_Daten/datenpaket_kartonagen.json).
                         </div>
                         <div id="output-info" class="hidden w-full border-l-4 border-slate-400 bg-white p-6 border border-slate-200">
                             <p class="text-lg font-bold text-[#072140]">
@@ -267,13 +260,16 @@
                         </div>
                         <div id="output-inconsistent" class="hidden w-full border-l-4 border-red-700 bg-white p-6 border border-slate-200">
                             <p class="text-lg font-bold text-red-900">
-                                Ihre Daten sind inkonsistent an der Stelle <span id="error-location" class="font-mono underline">Datensatz #142: Modul-ID 'M-409' ohne gültige Schnittstellenreferenz</span>… bitte erneut hochladen.
+                                Ihre Daten sind inkonsistent. Bitte korrigieren Sie die Datei und laden Sie sie erneut hoch.
                             </p>
+                            <p id="fehler-datei" class="text-sm text-slate-600 mt-1"></p>
+                            <ul id="fehler-liste" class="list-disc pl-6 mt-3 space-y-1 text-sm font-mono text-red-900"></ul>
                         </div>
-                        <div id="output-consistent" class="w-full border-l-4 border-[#0284C7] bg-white p-6 border border-slate-200">
+                        <div id="output-consistent" class="hidden w-full border-l-4 border-[#0284C7] bg-white p-6 border border-slate-200">
                             <p class="text-lg font-bold text-[#072140]">
                                 Ihre Daten sind konsistent.
                             </p>
+                            <div id="daten-uebersicht" class="mt-4 space-y-4"></div>
                         </div>
                     </div>
                 </div>
@@ -697,11 +693,15 @@
     </main>
 
     <script src="js/state.js"></script>
+    <!-- Prüfung des Teilprojekts Daten; der Prototyp muss dazu neben 05_Daten/ im Repository liegen -->
+    <script src="../05_Daten/pruefe_datenpaket.js"></script>
+    <script src="js/daten/datenpaket-schema.js"></script>
     <script src="js/daten/schnittstelle.js"></script>
     <script src="js/prompt/prompt-bausteine.js"></script>
     <script src="js/prompt/prompt-builder.js"></script>
     <script src="js/ki/antwortformat.js"></script>
     <script src="js/ki/ki-client.js"></script>
+    <script src="js/ui/dom-hilfen.js"></script>
     <script src="js/ui/navigation.js"></script>
     <script src="js/ui/schritt1-daten.js"></script>
     <script src="js/ui/schritt2-kontext.js"></script>

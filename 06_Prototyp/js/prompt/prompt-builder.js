@@ -91,7 +91,7 @@ Varianz.promptBuilder = {
         abschnitte.push('## Antwortformat\n' + Varianz.antwortformat.beschreibungFuerPrompt());
 
         if (!state.daten.inhalt) {
-            offenePunkte.push('Daten: keine Produktgruppen-Daten eingelesen (JSON-Schema noch nicht eingebunden).');
+            offenePunkte.push('Daten: kein Datenpaket eingelesen.');
         }
         if (entwuerfe.length > 0) {
             offenePunkte.push('Ergänzte Textbausteine (fachlich geprüft, Quellen hinterlegt), Freigabe durch das Team offen: ' + entwuerfe.join(', ') + '.');
