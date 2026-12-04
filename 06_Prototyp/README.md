@@ -21,6 +21,7 @@ Die Tests laden die Browser-Skripte in Node (Node 18 oder neuer, keine Abhängig
 - Kennzahlen (DB I/II, ABC, Zeitbedarf, Kundenstruktur, Ersatzkandidaten, Gleichteile) berechnet `Varianz.kennzahlen.berechne` (`js/analyse/kennzahlen.js`) ohne KI. Rechenannahmen und Datenlücken liefert das Modul mit; sie werden im Ergebnis ausgewiesen.
 - Neue oder geänderte Textbausteine gehören in `js/prompt/prompt-bausteine.js`.
 - Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss das Antwortformat aus `js/ki/antwortformat.js` liefern; die Darstellung prüft Antworten mit `Varianz.antwortformat.pruefe`.
+- Im Demo-Modus leiten feste Regeln (`Varianz.demoRegeln` in `js/ki/ki-client.js`) die Maßnahmen je Radikalitätsstufe aus den Kennzahlen ab; die zulässigen Mehrvolumen für Ersatzformate stehen in `Varianz.DEMO_MEHRVOLUMEN_GRENZE`.
 - Pflichtfelder für die Synthese stehen in `Varianz.PFLICHTFELDER` (`js/state.js`).
 - Skripte werden klassisch (ohne ES-Module) geladen, damit die Seite auch per `file://` läuft. Die Reihenfolge in `index.html` ist relevant.
 

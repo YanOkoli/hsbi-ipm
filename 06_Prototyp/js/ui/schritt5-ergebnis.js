@@ -113,6 +113,7 @@ function exportiereErgebnisJson() {
     var paket = {
         erstelltAm: new Date().toISOString(),
         eingaben: { kontext: Varianz.state.kontext, strategien: Varianz.state.strategien, projektmanagement: Varianz.state.projektmanagement, datei: Varianz.state.daten.dateiname },
+        kennzahlen: Varianz.state.daten.kennzahlen,
         antwort: e.antwort,
         prompt: e.prompt
     };
@@ -210,6 +211,56 @@ function zeigeBericht(ziel, antwort) {
     });
 }
 
+function zahl(wert, stellen) {
+    return wert === null || wert === undefined ? '–' : wert.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+}
+
+function zeigeKennzahlen(ziel, kz) {
+    var details = element('details', 'border border-slate-200 bg-white');
+    details.appendChild(element('summary', 'cursor-pointer px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#072140]', 'Kennzahlen je Variante (im Code berechnet)'));
+
+    var spalten = ['Variante', 'Status', 'Umsatz TEUR', 'ABC', 'DB I TEUR', 'DB II TEUR', 'Std./Jahr', 'DB I je Std. EUR', 'Kunden', 'Hauptkunde %', 'Nächster Ersatz'];
+    var tabelle = element('table', 'w-full text-xs border-collapse');
+    var kopf = element('tr', 'bg-[#072140] text-white text-left');
+    spalten.forEach(function(s) { kopf.appendChild(element('th', 'px-2 py-1.5 font-semibold', s)); });
+    var thead = element('thead');
+    thead.appendChild(kopf);
+    tabelle.appendChild(thead);
+
+    var tbody = element('tbody');
+    kz.varianten.slice().sort(function(a, b) { return b.umsatzTEUR - a.umsatzTEUR; }).forEach(function(v) {
+        var ersatz = v.ersatz[0];
+        var zeile = element('tr', 'border-b border-slate-200');
+        [
+            v.variante, v.status, zahl(v.umsatzTEUR, 1), v.abcUmsatz, zahl(v.db1TEUR, 1), zahl(v.db2TEUR, 1),
+            zahl(v.stunden, 0), zahl(v.db1JeStundeEUR, 0), zahl(v.kunden, 0), zahl(v.hauptkundeAnteilPct, 0),
+            ersatz ? ersatz.variante.split('_')[0] + ' (+' + zahl(ersatz.mehrvolumenPct, 0) + ' %)' : '–'
+        ].forEach(function(wert, i) {
+            var klasse = 'px-2 py-1 ' + (i === 0 ? 'font-mono' : (i >= 2 && i !== 3 && i !== 10 ? 'text-right' : ''));
+            if (i === 5 && v.db2TEUR !== null && v.db2TEUR < 0) klasse += ' font-bold text-red-700';
+            zeile.appendChild(element('td', klasse, wert));
+        });
+        tbody.appendChild(zeile);
+    });
+    tabelle.appendChild(tbody);
+
+    var rahmen = element('div', 'overflow-x-auto p-4 space-y-3');
+    rahmen.appendChild(tabelle);
+    var p = kz.portfolio;
+    var zeilen = ['Portfolio: Umsatz ' + zahl(p.umsatzTEUR, 1) + ' TEUR, DB I ' + zahl(p.db1TEUR, 1) + ' TEUR, DB II ' + zahl(p.db2TEUR, 1) +
+        ' TEUR, ABC ' + p.abcUmsatz.A + '/' + p.abcUmsatz.B + '/' + p.abcUmsatz.C + ', ' + p.formate.anzahlFormate + ' Formate.'];
+    if (p.arbeitsplaetze.length > 0) {
+        zeilen.push('Zeitbedarf je Arbeitsplatz (ohne Kapazitätsangabe): ' + p.arbeitsplaetze.map(function(a) { return a.arbeitsplatz + ' ' + zahl(a.stunden, 0) + ' h'; }).join(', ') + '.');
+    }
+    if (p.gleichteile) {
+        zeilen.push('Gleichteilequote ' + zahl(p.gleichteile.gleichteilquotePct, 0) + ' % (' + p.gleichteile.komponenten + ' Komponenten); Einzelteile: ' +
+            (p.gleichteile.einzelteile.map(function(e) { return e.komponente + ' in ' + e.variante.split('_')[0]; }).join(', ') || 'keine') + '.');
+    }
+    rahmen.appendChild(textListe(zeilen, 'text-xs text-slate-700'));
+    details.appendChild(rahmen);
+    ziel.appendChild(details);
+}
+
 function zeigeErgebnis() {
     var antwort = Varianz.state.ergebnis.antwort;
     var ausgabe = document.getElementById('ergebnis-ausgabe');
@@ -224,7 +275,7 @@ function zeigeErgebnis() {
 
     if (antwort.modus === 'demo') {
         ausgabe.appendChild(element('p', 'border-l-4 border-amber-500 bg-amber-50 p-4 text-sm font-semibold text-amber-900',
-            'Demo-Modus: Es ist kein KI-Modell angebunden. Die Maßnahmen sind Beispiele und nicht aus echten Daten berechnet.'));
+            'Demo-Modus: Es ist kein KI-Modell angebunden. Die Maßnahmen sind mit festen Regeln aus den berechneten Kennzahlen abgeleitet; die Einordnung durch ein KI-Modell fehlt.'));
     }
 
     var format = Varianz.state.ergebnis.format;
@@ -253,6 +304,9 @@ function zeigeErgebnis() {
     if (antwort.annahmen.length > 0) {
         ausgabe.appendChild(ueberschrift('Annahmen und offene Punkte'));
         ausgabe.appendChild(textListe(antwort.annahmen));
+    }
+    if (Varianz.state.daten.kennzahlen) {
+        zeigeKennzahlen(ausgabe, Varianz.state.daten.kennzahlen);
     }
 
     var details = element('details', 'border border-slate-200 bg-[#F8FAFC]');
