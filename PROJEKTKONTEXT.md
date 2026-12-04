@@ -36,6 +36,8 @@ Termine nach dem Standdatum sind Plantermine und sollten bei jeder Aktualisierun
 
 **Ergänzung 30.11.2026 (Prototyp), aktualisiert beim Rebase am 04.12.2026:** Ein Klick-Prototyp der Oberfläche („vArIanz“) und Textbausteine für den KI-Prompt liegen in `02_Planung/`. Die Projektleitung hat entschieden, das Frontend als einfaches HTML/CSS/JavaScript ohne Build-Schritt weiterzuentwickeln und die KI zunächst nur im Demo-Modus ohne Modellaufruf anzubinden. Das Grundgerüst liegt in `06_Prototyp/`. Das JSON-Schema liegt inzwischen in `05_Daten/`. Plan und offene Punkte: [02_Planung/frontend_umsetzungsplan.md](02_Planung/frontend_umsetzungsplan.md). Die Branchenauswahl „Verpackungsindustrie“ im Prototyp ist keine dokumentierte Entscheidung zur Produktgruppe.
 
+**Ergänzung 04.12.2026 (Prototyp mit Daten):** Der Prototyp liest das Kartonagen-Datenpaket ein (Vorgabe des Teilprojekts Daten in [05_Daten/README.md](05_Daten/README.md)) und prüft es mit `pruefe_datenpaket.js`. Kennzahlen wie DB I/II, ABC-Klassen, Zeitbedarf, Kundenstruktur und Ersatzkandidaten werden im Code berechnet und mit Rechenannahmen und Datenlücken an den Prompt übergeben. Die KI läuft weiterhin im Demo-Modus; dieser leitet Maßnahmen regelbasiert aus den Kennzahlen ab. Offen sind unter anderem Kapazitäten je Arbeitsplatz (Rückfrage an das Teilprojekt Daten) und die Abstimmung der eigenen Festlegungen wie ABC-Grenzen und Ersatzkriterien. Ob mit dem Kartonagen-Paket die Produktgruppe des Projekts festgelegt ist, ist nicht dokumentiert.
+
 ## Was ist offen?
 
 Diese Punkte müssen vor einer belastbaren Agenten- oder Bewertungslogik geklärt werden:
