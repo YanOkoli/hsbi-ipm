@@ -18,6 +18,7 @@ Die Tests laden die Browser-Skripte in Node (Node 18 oder neuer, keine Abhängig
 
 - Alle Eingaben stehen in `Varianz.state` (`js/state.js`). Neue Eingaben dort anlegen und im passenden `js/ui/schrittN-*.js` mit `Varianz.setze(...)` füllen.
 - Datenpakete prüft `Varianz.daten.pruefe` (`js/daten/schnittstelle.js`) mit `05_Daten/pruefe_datenpaket.js`. Das Schema liegt als Kopie in `js/daten/datenpaket-schema.js`, weil unter `file://` kein `fetch()` möglich ist. Nach einer Schemaänderung neu erzeugen: `node 06_Prototyp/werkzeuge/schema-uebernehmen.js` (ein Test meldet Abweichungen).
+- Kennzahlen (DB I/II, ABC, Zeitbedarf, Kundenstruktur, Ersatzkandidaten, Gleichteile) berechnet `Varianz.kennzahlen.berechne` (`js/analyse/kennzahlen.js`) ohne KI. Rechenannahmen und Datenlücken liefert das Modul mit; sie werden im Ergebnis ausgewiesen.
 - Neue oder geänderte Textbausteine gehören in `js/prompt/prompt-bausteine.js`.
 - Eine echte KI-Anbindung ersetzt `Varianz.kiClient.synthetisiere` (`js/ki/ki-client.js`) und muss das Antwortformat aus `js/ki/antwortformat.js` liefern; die Darstellung prüft Antworten mit `Varianz.antwortformat.pruefe`.
 - Pflichtfelder für die Synthese stehen in `Varianz.PFLICHTFELDER` (`js/state.js`).

@@ -25,6 +25,7 @@ function handleFileSelect(event) {
         Varianz.setze('daten', 'quelle', 'json');
         Varianz.setze('daten', 'dateiname', datei.name);
         Varianz.setze('daten', 'inhalt', ergebnis.ok ? ergebnis.inhalt : null);
+        Varianz.setze('daten', 'kennzahlen', ergebnis.ok ? Varianz.kennzahlen.berechne(ergebnis.inhalt) : null);
         Varianz.setze('daten', 'konsistent', ergebnis.ok);
         Varianz.setze('daten', 'fehler', ergebnis.fehler);
         Varianz.setze('daten', 'hinweise', ergebnis.hinweise);

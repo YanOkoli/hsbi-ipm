@@ -8,6 +8,7 @@ Varianz.state = {
         quelle: null,          // 'erp' | 'json'
         dateiname: null,
         inhalt: null,          // eingelesenes und geprüftes Datenpaket
+        kennzahlen: null,      // Ergebnis von Varianz.kennzahlen.berechne(inhalt)
         konsistent: true,      // false sperrt die Schritte 2–5 bis zu einem fehlerfreien Upload
         fehler: [],
         hinweise: []
