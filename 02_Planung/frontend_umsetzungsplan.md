@@ -58,12 +58,13 @@ Sobald das JSON-Schema im Repo liegt, können Daten-, Frontend- und Methodik-Arb
 
 ## Offene Punkte
 
-Diese Punkte werden im Prototyp unter „Offene Punkte und Annahmen“ automatisch angezeigt, solange sie nicht geklärt sind.
+Die Punkte 1 und 3 zeigt der Prototyp zusätzlich unter „Offene Punkte und Annahmen“ an, solange sie nicht geklärt sind.
 
-1. **Entwurfstexte abstimmen:** Am 30.11.2026 wurden in `js/prompt/prompt-bausteine.js` Texte ergänzt, die nicht aus „Infos für Prompt.txt“ stammen (markiert mit `entwurf: true`): Make or Buy (Stufen 1–5), Make-to-stock, Marktpositionierung (4 Strategien) und das Magische Dreieck (Profile und Achsen). Sie sind fachlich zu prüfen; danach `entwurf` entfernen. Für die Hausarbeit belastbare Quellen ergänzen (z. B. Porter für die Wettbewerbsstrategien, Olhager für MTS).
-2. **Demo-Beispielmaßnahmen:** Die Beispielantwort im Demo-Modus (`Varianz.DEMO_MASSNAHMEN` in `js/ki/ki-client.js`) nutzt Platzhalter-Varianten und ist im Ergebnis als Beispiel gekennzeichnet. Vor der Präsentation entscheiden, ob sie durch Ergebnisse aus dem Beispieldatensatz ersetzt wird.
-3. **Branche/Produktgruppe:** Der Prototyp bietet nur „Verpackungsindustrie“ an; eine dokumentierte Entscheidung zur Produktgruppe fehlt in [PROJEKTKONTEXT.md](../PROJEKTKONTEXT.md).
-4. **Internetrecherche:** Die Ideen „Mitbewerber abgleichen“ und „Innovationen suchen“ bräuchten ein Modell mit Websuche; sie sind vorgemerkt, aber im Demo-Modus nicht aktiv.
-5. **Schrift:** Die Schrift „Inter“ wird weiterhin von Google Fonts geladen; offline fällt die Seite auf eine Systemschrift zurück.
+1. **Ergänzte Textbausteine freigeben:** Am 30.11.2026 wurden in `js/prompt/prompt-bausteine.js` Texte ergänzt, die nicht aus „Infos für Prompt.txt“ stammen (markiert mit `entwurf: true`): Make or Buy (Stufen 1–5), Make-to-stock, Marktpositionierung (4 Strategien) und das Magische Dreieck (Profile und Achsen). Sie wurden am selben Tag KI-gestützt fachlich geprüft, korrigiert und mit Quellen hinterlegt; Befunde und Literatur stehen in [quellen_prompt_bausteine.md](../03_Recherche/quellen_prompt_bausteine.md). Offen: Freigabe durch das Team (danach `entwurf` entfernen) und Seitenangaben am Original.
+2. **Definition von Configure-to-order:** Die Grafik in Schritt 2 setzt den OPP bei CTO wie bei ATO; die zitierte Definition nach Seiler et al. (2019) legt ihn vor die Teilefertigung. Eine Definition festlegen und Grafik und Text angleichen (Details in [quellen_prompt_bausteine.md](../03_Recherche/quellen_prompt_bausteine.md), Abschnitt 2).
+3. **Demo-Beispielmaßnahmen:** Die Beispielantwort im Demo-Modus (`Varianz.DEMO_MASSNAHMEN` in `js/ki/ki-client.js`) nutzt Platzhalter-Varianten und ist im Ergebnis als Beispiel gekennzeichnet. Vor der Präsentation entscheiden, ob sie durch Ergebnisse aus dem Beispieldatensatz ersetzt wird.
+4. **Branche/Produktgruppe:** Der Prototyp bietet nur „Verpackungsindustrie“ an; eine dokumentierte Entscheidung zur Produktgruppe fehlt in [PROJEKTKONTEXT.md](../PROJEKTKONTEXT.md).
+5. **Internetrecherche:** Die Ideen „Mitbewerber abgleichen“ und „Innovationen suchen“ bräuchten ein Modell mit Websuche; sie sind vorgemerkt, aber im Demo-Modus nicht aktiv.
+6. **Schrift:** Die Schrift „Inter“ wird weiterhin von Google Fonts geladen; offline fällt die Seite auf eine Systemschrift zurück.
 
 **Erledigt am 30.11.2026:** Widerspruch beim Nachhaltigkeitsregler behoben; fehlende Textbausteine für Make or Buy, Make-to-stock und Marktpositionierung als Entwurf ergänzt; Magisches Dreieck in den Prompt eingebunden. ERP-Button als „geplant“ gekennzeichnet; er zeigt nur einen Hinweis und verändert keine Daten.

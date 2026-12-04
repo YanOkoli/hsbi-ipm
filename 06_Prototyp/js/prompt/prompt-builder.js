@@ -94,7 +94,7 @@ Varianz.promptBuilder = {
             offenePunkte.push('Daten: keine Produktgruppen-Daten eingelesen (JSON-Schema noch nicht eingebunden).');
         }
         if (entwuerfe.length > 0) {
-            offenePunkte.push('Entwurfstexte, im Team noch abzustimmen: ' + entwuerfe.join(', ') + '.');
+            offenePunkte.push('Ergänzte Textbausteine (fachlich geprüft, Quellen hinterlegt), Freigabe durch das Team offen: ' + entwuerfe.join(', ') + '.');
         }
 
         return {
